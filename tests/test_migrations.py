@@ -41,6 +41,7 @@ def test_alembic_upgrades_clean_database_and_creates_indexes(tmp_path):
         "final_test_items",
         "attempt_answers",
         "block_results",
+        "outbox_events",
     }.issubset(tables)
 
     chapter_run_indexes = {index["name"] for index in inspector.get_indexes("chapter_runs")}
@@ -53,4 +54,9 @@ def test_alembic_upgrades_clean_database_and_creates_indexes(tmp_path):
     assert "ix_questions_block_kind_position" in question_indexes
     stage_columns = {column["name"] for column in inspector.get_columns("stage_attempts")}
     assert {"draft_answers", "deadline_at", "timed_out"}.issubset(stage_columns)
+    outbox_indexes = {index["name"] for index in inspector.get_indexes("outbox_events")}
+    assert {
+        "ix_outbox_events_status_available",
+        "ix_outbox_events_event_type_created",
+    }.issubset(outbox_indexes)
     migration_engine.dispose()

@@ -22,9 +22,12 @@ from app.config import get_settings  # noqa: E402
 from app.database import SessionLocal, engine  # noqa: E402
 from app.db_base import Base  # noqa: E402
 from app.main import app  # noqa: E402
+from app.services.cache import reset_cache  # noqa: E402
+from app.services.metrics import reset_request_metrics  # noqa: E402
 
 
 DROP_ORDER = [
+    "outbox_events",
     "final_test_items",
     "block_results",
     "attempt_answers",
@@ -59,6 +62,8 @@ def clean_database():
         finally:
             raw.close()
     Base.metadata.create_all(bind=engine)
+    reset_cache()
+    reset_request_metrics()
     log_path = Path(get_settings().log_file)
     if log_path.exists():
         log_path.unlink()

@@ -4,6 +4,7 @@ from sqlalchemy.orm import selectinload
 
 from app.deps import CurrentUser, DbSession
 from app.models import ChapterRun
+from app.services.cache import get_cache
 from app.services.content import (
     chapter_public_dto,
     chapter_summary_dto,
@@ -19,28 +20,47 @@ router = APIRouter(tags=["catalog"])
 
 @router.get("/api/chapters")
 def list_chapters(
+    response: Response,
     db: DbSession,
     current: CurrentUser,
     limit: int = Query(20, ge=1, le=100),
     offset: int = Query(0, ge=0),
 ) -> dict:
-    chapters, total = list_chapters_full(
-        db, limit=limit, offset=offset, published_only=current.role != "admin"
-    )
-    return {
-        "items": [chapter_summary_dto(chapter) for chapter in chapters],
-        "total": total,
-        "limit": limit,
-        "offset": offset,
-    }
+    scope = "admin" if current.role == "admin" else "public"
+    cache_key = f"chapters:list:{scope}:{limit}:{offset}"
+
+    def load() -> dict:
+        chapters, total = list_chapters_full(
+            db, limit=limit, offset=offset, published_only=scope != "admin"
+        )
+        return {
+            "items": [chapter_summary_dto(chapter) for chapter in chapters],
+            "total": total,
+            "limit": limit,
+            "offset": offset,
+        }
+
+    payload, cached = get_cache().get_or_set(cache_key, load)
+    response.headers["X-Cache"] = "HIT" if cached else "MISS"
+    return payload
 
 
 @router.get("/api/chapters/{slug}")
-def get_chapter(slug: str, db: DbSession, current: CurrentUser) -> dict:
-    chapter = get_chapter_by_slug(db, slug)
-    if chapter is None or (not chapter.is_published and current.role != "admin"):
-        raise HTTPException(status_code=404, detail="Глава не найдена")
-    return chapter_public_dto(chapter)
+def get_chapter(
+    slug: str, response: Response, db: DbSession, current: CurrentUser
+) -> dict:
+    scope = "admin" if current.role == "admin" else "public"
+    cache_key = f"chapters:item:{scope}:{slug}"
+
+    def load() -> dict:
+        chapter = get_chapter_by_slug(db, slug)
+        if chapter is None or (not chapter.is_published and scope != "admin"):
+            raise HTTPException(status_code=404, detail="Глава не найдена")
+        return chapter_public_dto(chapter)
+
+    payload, cached = get_cache().get_or_set(cache_key, load)
+    response.headers["X-Cache"] = "HIT" if cached else "MISS"
+    return payload
 
 
 @router.post("/api/chapters/{chapter_id}/runs")

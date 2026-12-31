@@ -24,7 +24,10 @@
         if (f.correct !== '') params.set('correct', f.correct);
         calls.push(App.get('/admin/audit-log?' + params.toString()));
       } else if (tab === 'results') calls.push(App.get(`/admin/results?limit=20&offset=${f.resultsOffset}`));
-      else {
+      else if (tab === 'metrics') {
+        calls.push(App.get('/admin/metrics'));
+        calls.push(App.get('/admin/queue?limit=10&offset=0'));
+      } else {
         calls.push(App.get('/admin/chapters?limit=50&offset=0'));
         if (state.selectedChapterId) calls.push(App.get(`/admin/chapters/${state.selectedChapterId}`).catch(() => null));
       }
@@ -33,6 +36,7 @@
       if (tab === 'users') data.users = results[1];
       else if (tab === 'audit') data.audit = results[1];
       else if (tab === 'results') data.results = results[1];
+      else if (tab === 'metrics') { data.metrics = results[1]; data.queue = results[2]; }
       else {
         data.chapters = results[1];
         if (!state.selectedChapterId && results[1].items.length) {
@@ -78,6 +82,29 @@
     return '<section class="admin-card"><h2>Результаты тестирования</h2>' + (rows ? '<div class="table-scroll"><table class="data-table"><thead><tr><th>Студент</th><th>Глава</th><th>Выходной тест</th><th>Попыток</th><th>Корреляция</th><th>Завершено</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div class="empty-note">Завершённых попыток пока нет.</div>') + pager(data.results.total, data.results.offset, 'results') + '<p class="soft-note">Коэффициент корреляции и итоговые показатели рассчитываются на сервере модулем analytics.</p></section>';
   }
 
+  function metricsTab(data) {
+    const slo = data.metrics.slo; const b = data.metrics.business; const q = data.queue.stats; const cache = slo.cache;
+    const na = (v) => (v === null || v === undefined ? '—' : v);
+    const statusBadge = (ok) => (ok === true ? '<span class="badge badge-ok">выполняется</span>' : ok === false ? '<span class="badge badge-bad">нарушено</span>' : '<span class="badge">нет данных</span>');
+    const objectives = slo.objectives.map((o) => `<tr><td><strong>${App.esc(o.label)}</strong><div class="field-hint">${App.esc(o.sli)}</div></td><td>${o.target}</td><td class="num"><strong>${o.value === null || o.value === undefined ? '—' : o.value + (o.unit || '')}</strong></td><td>${statusBadge(o.ok)}</td></tr>`).join('');
+    const budget = slo.error_budget;
+    const cacheHit = cache.hit_rate_percent != null ? cache.hit_rate_percent + '%' : '0%';
+    const funnelMax = Math.max(1, ...b.funnel.map((step) => step.count));
+    const funnel = b.funnel.map((step) => `<div class="metric-bar-row"><div class="metric-bar-label"><strong>${App.esc(step.label)}</strong><small>${step.from_previous_percent === null ? 'стартовый шаг' : step.from_previous_percent + '% от предыдущего шага'} · ${step.from_registered_percent}% от регистраций</small></div><div class="metric-bar-track"><div class="metric-bar-fill" style="width:${Math.round(step.count / funnelMax * 100)}%"></div></div><span class="metric-bar-count">${step.count}</span></div>`).join('');
+    const queueBadge = (status) => status === 'processed' ? '<span class="badge badge-ok">обработано</span>' : status === 'failed' ? '<span class="badge badge-bad">DLQ</span>' : '<span class="badge badge-violet">в очереди</span>';
+    const queueRows = data.queue.items.map((e) => `<tr><td class="num">${e.id}</td><td><strong>${App.esc(e.event_type)}</strong><div class="field-hint">${App.esc(e.event_id.slice(0, 12))}…</div></td><td>${queueBadge(e.status)}</td><td class="num">${e.attempts}</td><td>${App.fmtDate(e.created_at)}</td><td>${App.fmtDate(e.processed_at)}</td><td>${e.last_error ? App.esc(e.last_error) : '—'}</td></tr>`).join('');
+    return `<section class="admin-card"><h2>SLO и SLI API</h2><div class="metric-grid"><article class="metric-card"><p class="metric-label">Запросов к API</p><p class="metric-value">${slo.requests_total}</p><p class="metric-note">окно: ${App.esc(slo.window.description)}</p></article><article class="metric-card"><p class="metric-label">Доступность</p><p class="metric-value">${slo.availability_percent}%</p><p class="metric-note">цель ≥ ${slo.targets.availability_percent}% · 5xx: ${slo.errors_total}</p></article><article class="metric-card"><p class="metric-label">Задержка p99</p><p class="metric-value">${na(slo.latency_ms.p99)}${slo.latency_ms.p99 === null ? '' : ' мс'}</p><p class="metric-note">цель < ${slo.targets.latency_p99_ms} мс · p95 ${na(slo.latency_ms.p95)} мс</p></article><article class="metric-card"><p class="metric-label">Кеш каталога</p><p class="metric-value">${cacheHit}</p><p class="metric-note">${cache.backend === 'redis' ? 'Redis' : 'локальный TTL-кеш'} · попаданий ${cache.hits} / промахов ${cache.misses}</p></article></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Цель SLO</th><th>Целевой уровень</th><th>Текущее значение</th><th>Статус</th></tr></thead><tbody>${objectives}</tbody></table></div><p class="soft-note">Бюджет ошибок: допустимо ${budget.allowed_errors}, израсходовано ${budget.consumed_errors}, осталось ${budget.remaining_percent}%. Метрики запросов собираются middleware с момента запуска процесса; кеш инвалидируется при изменении контента.</p></section>` +
+      `<section class="admin-card"><h2>Бизнес-метрики</h2><div class="metric-grid"><article class="metric-card"><p class="metric-label">Студенты</p><p class="metric-value">${b.students_total}</p><p class="metric-note">активных: ${b.students_active}</p></article><article class="metric-card"><p class="metric-label">Завершено попыток главы</p><p class="metric-value">${b.runs.completed}</p><p class="metric-note">из ${b.runs.started} начатых · ${b.runs.completion_rate_percent}%</p></article><article class="metric-card"><p class="metric-label">Сдача выходного теста</p><p class="metric-value">${b.final.pass_rate_percent}%</p><p class="metric-note">${b.final.passed_attempts} из ${b.final.attempts} · средний балл ${b.final.avg_percent}%</p></article><article class="metric-card"><p class="metric-label">Учебные попытки</p><p class="metric-value">${b.engagement.avg_study_attempts_per_started_run}</p><p class="metric-note">в среднем на начатую главу · таймаутов: ${b.final.timed_out}</p></article></div><div class="funnel-list"><h3>Воронка прохождения</h3>${funnel}</div><p class="soft-note">Воронка считается по студентам: регистрация → старт главы → завершение параграфов → завершение выходного теста → сдача (≥ ${b.thresholds.final_pass_percent}%).</p></section>` +
+      `<section class="admin-card"><h2>Очередь сообщений · транзакционный outbox</h2><div class="metric-grid"><article class="metric-card"><p class="metric-label">В очереди</p><p class="metric-value">${q.pending}</p><p class="metric-note">режим: ${q.mode === 'inline' ? 'обработка при запросе' : 'фоновый воркер'} · шаг ${q.poll_seconds} с</p></article><article class="metric-card"><p class="metric-label">Обработано</p><p class="metric-value">${q.processed}</p><p class="metric-note">всего событий: ${q.total}</p></article><article class="metric-card"><p class="metric-label">DLQ · после ${q.max_attempts} попыток</p><p class="metric-value">${q.failed}</p><p class="metric-note">повторы с экспоненциальной задержкой</p></article><article class="metric-card"><p class="metric-label">Кеш</p><p class="metric-value">${cache.backend === 'redis' ? 'Redis' : 'Memory'}</p><p class="metric-note">TTL ${cache.ttl_seconds} с · лимит ${cache.max_entries} ключей</p></article></div><div class="metric-actions"><button class="btn btn-secondary btn-sm" type="button" data-action="admin-queue-process">Обработать очередь</button><button class="btn btn-ghost btn-sm" type="button" data-action="admin-queue-retry">Повторить DLQ</button></div>${queueRows ? '<div class="table-scroll"><table class="data-table"><thead><tr><th>#</th><th>Событие</th><th>Статус</th><th>Попыток</th><th>Создано</th><th>Обработано</th><th>Ошибка</th></tr></thead><tbody>' + queueRows + '</tbody></table></div>' : '<div class="empty-note">Событий очереди пока нет. Они появятся после отправки ответов студентов.</div>'}<p class="soft-note">Событие журнала ответов записывается в outbox в одной транзакции с результатом. Воркер обрабатывает его по принципу at-least-once, повторы идут с задержкой 2→4→8 с, после лимита событие попадает в DLQ.</p></section>`;
+  }
+
+  A.processQueue = async () => {
+    try { const res = await App.post('/admin/queue/process', {}); App.toast(`Очередь: обработано ${res.result.processed}, отложено ${res.result.retried}, в DLQ ${res.result.failed}`); await A.reload(); } catch (error) { App.toast(App.errorText(error)); }
+  };
+  A.retryFailed = async () => {
+    try { const res = await App.post('/admin/queue/retry-failed', {}); App.toast(`Возвращено из DLQ: ${res.retried}`); await A.reload(); } catch (error) { App.toast(App.errorText(error)); }
+  };
+
   function contentTab(data) {
     const chapters = data.chapters.items;
     const options = chapters.map((c) => `<option value="${c.id}"${c.id === state.selectedChapterId ? ' selected' : ''}>${App.esc(c.title)}${c.is_published ? '' : ' (черновик)'}</option>`).join('');
@@ -96,11 +123,11 @@
 
   App.views.admin = function () {
     if (App.me.role !== 'admin') return '<section class="view"><div class="empty-note">Недостаточно прав.</div></section>';
-    const tabs = [['users', 'Пользователи'], ['content', 'Контент и вопросы'], ['audit', 'Журнал ответов'], ['results', 'Результаты']];
+    const tabs = [['users', 'Пользователи'], ['content', 'Контент и вопросы'], ['audit', 'Журнал ответов'], ['results', 'Результаты'], ['metrics', 'Метрики и SLO']];
     const active = state.adminTab || 'users';
     let inner = '<div class="empty-note">Загружаем данные панели управления…</div>';
     if (state.adminData) {
-      inner = active === 'users' ? usersTab(state.adminData) : active === 'audit' ? auditTab(state.adminData) : active === 'results' ? resultsTab(state.adminData) : contentTab(state.adminData);
+      inner = active === 'users' ? usersTab(state.adminData) : active === 'audit' ? auditTab(state.adminData) : active === 'results' ? resultsTab(state.adminData) : active === 'metrics' ? metricsTab(state.adminData) : contentTab(state.adminData);
     }
     const ov = state.adminData ? state.adminData.overview : null;
     const kpis = ov ? `<div class="kpi-row"><article class="kpi-card"><p class="kpi-label">Пользователи</p><p class="kpi-value">${ov.users}</p><p class="kpi-note">студентов: ${ov.students}</p></article><article class="kpi-card"><p class="kpi-label">Главы</p><p class="kpi-value">${ov.chapters}</p><p class="kpi-note">учебных материалов в базе</p></article><article class="kpi-card"><p class="kpi-label">Завершено попыток</p><p class="kpi-value">${ov.completed_runs}</p><p class="kpi-note">активных сейчас: ${ov.active_runs}</p></article><article class="kpi-card"><p class="kpi-label">Аудит</p><p class="kpi-value">JSONL</p><p class="kpi-note">все ответы пользователей пишутся в logs/answers.log</p></article></div>` : '';

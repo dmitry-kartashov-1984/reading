@@ -1,3 +1,8 @@
+import asyncio
+import contextlib
+import logging
+import time
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -12,15 +17,49 @@ from app.errors import DomainError
 from app.routers import (
     admin_audit,
     admin_content,
+    admin_metrics,
     admin_reports,
     admin_users,
     auth,
     catalog,
     testing,
 )
+from app.services.metrics import record_api_request
+from app.services.outbox import drain_outbox_in_new_session
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
+logger = logging.getLogger(__name__)
+
+
+async def _outbox_worker(stop_event: asyncio.Event) -> None:
+    settings = get_settings()
+    while not stop_event.is_set():
+        try:
+            result = await asyncio.to_thread(drain_outbox_in_new_session)
+            if result.get("picked"):
+                logger.info("Outbox: обработано событий %s", result)
+        except Exception:  # pragma: no cover - защита фонового цикла
+            logger.exception("Outbox: ошибка фонового воркера")
+        try:
+            await asyncio.wait_for(stop_event.wait(), timeout=settings.outbox_poll_seconds)
+        except TimeoutError:
+            continue
+
+
+@asynccontextmanager
+async def _lifespan(_application: FastAPI):
+    stop_event = asyncio.Event()
+    task: asyncio.Task | None = None
+    if get_settings().environment != "test":
+        task = asyncio.create_task(_outbox_worker(stop_event))
+    try:
+        yield
+    finally:
+        stop_event.set()
+        if task is not None:
+            with contextlib.suppress(Exception):
+                await task
 
 
 def create_app() -> FastAPI:
@@ -28,6 +67,7 @@ def create_app() -> FastAPI:
     application = FastAPI(
         title="Спектр API",
         version="2.0.0",
+        lifespan=_lifespan,
         description=(
             "Учебное веб-приложение: авторизация, управление главой и вопросами, "
             "поэтапное тестирование, выходной тест с таймером, результаты и аналитика."
@@ -42,6 +82,25 @@ def create_app() -> FastAPI:
             allow_methods=["*"],
             allow_headers=["*"],
         )
+
+    @application.middleware("http")
+    async def request_metrics_middleware(request: Request, call_next):
+        started = time.perf_counter()
+        status_code = 500
+        try:
+            response = await call_next(request)
+            status_code = response.status_code
+            return response
+        finally:
+            if request.url.path.startswith("/api/"):
+                route = request.scope.get("route")
+                label = getattr(route, "path", request.url.path)
+                record_api_request(
+                    request.method,
+                    str(label),
+                    status_code,
+                    (time.perf_counter() - started) * 1000,
+                )
 
     @application.middleware("http")
     async def security_headers(request: Request, call_next):
@@ -72,7 +131,16 @@ def create_app() -> FastAPI:
             errors.append({"field": location, "message": error.get("msg", "Некорректное значение")})
         return JSONResponse(status_code=422, content={"detail": errors})
 
-    for module in (auth, catalog, testing, admin_users, admin_content, admin_audit, admin_reports):
+    for module in (
+        auth,
+        catalog,
+        testing,
+        admin_users,
+        admin_content,
+        admin_audit,
+        admin_reports,
+        admin_metrics,
+    ):
         application.include_router(module.router)
 
     @application.get("/health", tags=["system"])

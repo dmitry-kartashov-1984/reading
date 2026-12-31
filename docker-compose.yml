@@ -15,11 +15,29 @@ services:
       timeout: 5s
       retries: 10
 
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   app:
     build: .
     environment:
       ENVIRONMENT: development
       DATABASE_URL: postgresql+psycopg://spektr:spektr@db:5432/spektr
+      REDIS_URL: redis://redis:6379/0
+      CACHE_TTL_SECONDS: "300"
+      OUTBOX_INLINE: "false"
+      OUTBOX_POLL_SECONDS: "2"
+      OUTBOX_MAX_ATTEMPTS: "5"
+      SLO_AVAILABILITY_TARGET: "99.9"
+      SLO_LATENCY_P99_MS: "300"
       ANSWER_KEY_PEPPER: ${ANSWER_KEY_PEPPER:-dev-only-pepper-change-me-0123456789}
       SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-admin-change-me-123}
       COOKIE_SECURE: "false"
@@ -28,6 +46,8 @@ services:
       - "8000:8000"
     depends_on:
       db:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     volumes:
       - spektr_logs:/app/logs

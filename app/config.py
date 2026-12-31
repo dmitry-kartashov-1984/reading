@@ -19,6 +19,20 @@ class Settings(BaseSettings):
     log_file: str = "logs/answers.log"
     cors_origins: str = ""
 
+    # Кеш: при пустом REDIS_URL используется локальный TTL-кеш процесса.
+    redis_url: str = ""
+    cache_ttl_seconds: int = Field(default=300, ge=1)
+    cache_max_entries: int = Field(default=2000, ge=1)
+
+    # Очередь: outbox-события обрабатываются воркером; inline удобен для тестов.
+    outbox_inline: bool = True
+    outbox_poll_seconds: float = Field(default=2.0, gt=0)
+    outbox_max_attempts: int = Field(default=5, ge=1)
+
+    # Цели SLO для API.
+    slo_availability_target: float = Field(default=99.9, gt=0, le=100)
+    slo_latency_p99_ms: float = Field(default=300.0, gt=0)
+
     seed_admin_password: str | None = None
     seed_admin_group: str = "ADMIN"
     seed_admin_list: int = 1

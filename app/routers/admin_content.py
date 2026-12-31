@@ -17,6 +17,7 @@ from app.schemas import (
     QuestionCreate,
     QuestionUpdate,
 )
+from app.services.cache import invalidate_cache_prefix
 from app.services.content import (
     admin_block_dto,
     admin_paragraph_dto,
@@ -33,12 +34,19 @@ from app.services.content import (
 router = APIRouter(prefix="/api/admin", tags=["admin-content"])
 
 
+def _invalidate_catalog() -> None:
+    """Сбросить кеш каталога после изменения текста, абзацев или вопросов."""
+
+    invalidate_cache_prefix("chapters:")
+
+
 def _commit(db: DbSession, message: str) -> None:
     try:
         db.commit()
     except IntegrityError:
         db.rollback()
         raise HTTPException(status_code=409, detail=message) from None
+    _invalidate_catalog()
 
 
 def _chapter(db: DbSession, chapter_id: int) -> Chapter:
@@ -155,6 +163,7 @@ def admin_delete_chapter(chapter_id: int, db: DbSession, _admin: AdminUser) -> R
         raise HTTPException(
             status_code=409, detail="Нельзя удалить главу, по которой уже есть попытки или история"
         ) from None
+    _invalidate_catalog()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
@@ -240,6 +249,7 @@ def admin_delete_paragraph(paragraph_id: int, db: DbSession, _admin: AdminUser) 
         raise HTTPException(
             status_code=409, detail="Нельзя удалить параграф, по которому уже есть результаты"
         ) from None
+    _invalidate_catalog()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
@@ -327,6 +337,7 @@ def admin_delete_block(block_id: int, db: DbSession, _admin: AdminUser) -> Respo
         raise HTTPException(
             status_code=409, detail="Нельзя удалить абзац, по которому уже есть результаты"
         ) from None
+    _invalidate_catalog()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
@@ -347,6 +358,7 @@ def admin_create_question(
     except IntegrityError:
         db.rollback()
         raise HTTPException(status_code=409, detail="Нарушена уникальность вопроса или замены") from None
+    _invalidate_catalog()
     db.refresh(question)
     return admin_question_dto(question)
 
@@ -362,6 +374,7 @@ def admin_update_question(
     except IntegrityError:
         db.rollback()
         raise HTTPException(status_code=409, detail="Не удалось обновить вопрос") from None
+    _invalidate_catalog()
     db.refresh(question)
     return admin_question_dto(question)
 
@@ -377,4 +390,5 @@ def admin_delete_question(
     except IntegrityError:
         db.rollback()
         raise HTTPException(status_code=409, detail="Вопрос используется и не может быть удалён") from None
+    _invalidate_catalog()
     return Response(status_code=status.HTTP_204_NO_CONTENT)

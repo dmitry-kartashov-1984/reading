@@ -7,14 +7,34 @@ from app.config import get_settings
 _WRITE_LOCK = threading.Lock()
 
 
-def append_audit_entries(entries: list[dict], path: str | Path | None = None) -> None:
-    """Дописывает записи журнала в JSON Lines. Каждая строка — один ответ пользователя."""
+def append_audit_entries(
+    entries: list[dict],
+    path: str | Path | None = None,
+    *,
+    dedupe_event_id: str | None = None,
+) -> None:
+    """Дописывает записи журнала в JSON Lines. Каждая строка — один ответ пользователя.
+
+    Если передан dedupe_event_id, повторная доставка outbox-события не создаёт
+    дубликатов в файле: обработчик идемпотентен по идентификатору события.
+    """
 
     if not entries:
         return
     log_path = Path(path or get_settings().log_file)
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with _WRITE_LOCK:
+        if dedupe_event_id and log_path.exists():
+            with log_path.open("r", encoding="utf-8") as existing:
+                for line in existing:
+                    if dedupe_event_id not in line:
+                        continue
+                    try:
+                        parsed = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    if parsed.get("event_id") == dedupe_event_id:
+                        return
         with log_path.open("a", encoding="utf-8") as handle:
             for entry in entries:
                 handle.write(json.dumps(entry, ensure_ascii=False) + "\n")

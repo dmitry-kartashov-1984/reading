@@ -5,11 +5,13 @@ from __future__ import annotations
 
 import random
 from datetime import datetime, timedelta
+from uuid import uuid4
 
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
+from app.config import get_settings
 from app.errors import DomainError
 from app.models import (
     AttemptAnswer,
@@ -25,15 +27,36 @@ from app.models import (
     User,
 )
 from app.security import check_answer_key
-from app.services.audit_log import append_audit_entries
 from app.services.content import (
     FINAL_PASS_PERCENT,
     get_chapter_full,
 )
+from app.services.outbox import enqueue_event, process_pending_events
 from app.services.selection import select_final_questions
 from app.timeutils import as_utc, seconds_left, utcnow
 
 PASS_CORRECT = 3
+
+
+def _enqueue_audit_entries(db: Session, log_entries: list[dict]) -> None:
+    """Записать журнал ответов в outbox в той же транзакции, что и результат."""
+
+    if not log_entries:
+        return
+    event_id = uuid4().hex
+    for entry in log_entries:
+        entry["event_id"] = event_id
+    enqueue_event(
+        db,
+        "audit.entries",
+        {"event_id": event_id, "entries": log_entries},
+        event_id=event_id,
+    )
+
+
+def _dispatch_outbox_if_inline(db: Session) -> None:
+    if get_settings().outbox_inline:
+        process_pending_events(db)
 
 
 def _iso(value: datetime | None) -> str | None:
@@ -521,8 +544,9 @@ def finalize_final_attempt(
     run.current_paragraph_id = None
     run.completed_at = current_time
 
+    _enqueue_audit_entries(db, log_entries)
     db.commit()
-    append_audit_entries(log_entries)
+    _dispatch_outbox_if_inline(db)
     db.refresh(attempt)
     db.refresh(run)
     return build_result_dto(db, attempt, run)
@@ -738,8 +762,9 @@ def _submit_study(
     attempt.total_questions = len(expected)
     attempt.draft_answers = {str(key): value.id for key, value in chosen.items()}
 
+    _enqueue_audit_entries(db, log_entries)
     db.commit()
-    append_audit_entries(log_entries)
+    _dispatch_outbox_if_inline(db)
     db.refresh(attempt)
     return build_result_dto(db, attempt, run)
 

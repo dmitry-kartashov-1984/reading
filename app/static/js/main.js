@@ -78,6 +78,8 @@
     }),
     'admin-tab': (node) => App.admin.switchTab(node.getAttribute('data-tab')),
     'admin-page': (node) => App.admin.page(node.getAttribute('data-tab'), Number(node.getAttribute('data-offset'))),
+    'admin-queue-process': () => App.admin.processQueue(),
+    'admin-queue-retry': () => App.admin.retryFailed(),
     'admin-user-role': (node) => App.admin.toggleUserRole(Number(node.getAttribute('data-id'))),
     'admin-user-active': (node) => App.admin.toggleUserActive(Number(node.getAttribute('data-id'))),
     'admin-user-delete': (node) => App.confirm({
