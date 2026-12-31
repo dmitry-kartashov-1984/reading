@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: spektr
+      POSTGRES_PASSWORD: spektr
+      POSTGRES_DB: spektr
+    ports:
+      - "5432:5432"
+    volumes:
+      - spektr_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spektr -d spektr"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql+psycopg://spektr:spektr@db:5432/spektr
+      ANSWER_KEY_PEPPER: ${ANSWER_KEY_PEPPER:-dev-only-pepper-change-me-0123456789}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-admin-change-me-123}
+      COOKIE_SECURE: "false"
+      LOG_FILE: logs/answers.log
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - spektr_logs:/app/logs
+
+volumes:
+  spektr_pgdata:
+  spektr_logs:

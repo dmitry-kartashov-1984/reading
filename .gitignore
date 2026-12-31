@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Local databases and runtime data
+*.db
+*.sqlite
+*.sqlite3
+spektr-dev.db
+logs/*.log
+logs/*.jsonl
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.office-verify/
+.standalone-check/
+.multitool/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

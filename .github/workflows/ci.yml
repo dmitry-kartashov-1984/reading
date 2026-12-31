@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: spektr
+          POSTGRES_PASSWORD: spektr_ci
+          POSTGRES_DB: spektr_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U spektr -d spektr_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ENVIRONMENT: ci
+      DATABASE_URL: postgresql+psycopg://spektr:spektr_ci@localhost:5432/spektr_test
+      TEST_DATABASE_URL: postgresql+psycopg://spektr:spektr_ci@localhost:5432/spektr_test
+      ANSWER_KEY_PEPPER: ci-pepper-not-a-secret-0123456789abcdef
+      SEED_ADMIN_PASSWORD: ci-admin-password-123
+      LOG_FILE: logs/answers.log
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check app
+      - name: Deploy schema on clean PostgreSQL
+        run: |
+          alembic upgrade head
+          python -m app.seed
+      - name: Run tests on PostgreSQL
+        run: pytest -q
