@@ -1,0 +1,2722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Спектр — глава «Почему небо синее, а закат красный»</title>
+  <meta name="description" content="Учебный тренажёр чтения: глава по физике света, вопросы по абзацам, повторные попытки, цветная карта текста и график успеваемости.">
+  <style>:root {
+  --paper: #f2eee6;
+  --paper-deep: #e9e3d8;
+  --card: #fcfaf5;
+  --ink: #1b1a27;
+  --ink-soft: #2c293b;
+  --muted: #676275;
+  --line: #d8d0c4;
+  --line-strong: #b9b0a2;
+  --violet: #5b35c7;
+  --violet-dark: #42239e;
+  --violet-soft: #ebe5fb;
+  --red: #c93630;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-ui: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --shadow: 0 24px 60px rgba(27, 26, 39, 0.08);
+  --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 4%, rgba(91, 53, 199, 0.07), transparent 32rem),
+    radial-gradient(circle at 96% 24%, rgba(201, 54, 48, 0.055), transparent 28rem),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[hidden] { display: none !important; }
+
+button, input, select, textarea { font: inherit; }
+button { color: inherit; }
+a { color: var(--violet-dark); }
+p, h1, h2, h3, h4 { overflow-wrap: break-word; }
+::selection { background: #d9cdfb; color: var(--ink); }
+
+:focus-visible {
+  outline: 3px solid #3a239f;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.skip-link:focus { top: 12px; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(242, 238, 230, 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(185, 176, 162, 0.45);
+}
+.topbar {
+  width: min(1220px, calc(100% - 48px));
+  min-height: 70px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+.brand-mark { display: inline-flex; align-items: flex-end; gap: 3px; width: 28px; height: 28px; padding: 5px 4px; border-radius: 8px; background: var(--ink); }
+.brand-mark i { display: block; flex: 1; height: 100%; border-radius: 2px; }
+.brand-mark i:nth-child(1) { background: #c93630; height: 45%; }
+.brand-mark i:nth-child(2) { background: #e0583f; height: 62%; }
+.brand-mark i:nth-child(3) { background: #d65e77; height: 76%; }
+.brand-mark i:nth-child(4) { background: #9a58d6; height: 90%; }
+.brand-mark i:nth-child(5) { background: #b9a5ff; height: 100%; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-text strong { font: 700 16px/1 var(--font-ui); letter-spacing: 0.16em; }
+.brand-text small { margin-top: 5px; font-size: 10.5px; letter-spacing: 0.08em; color: var(--muted); }
+
+.topsteps { flex: 1; display: flex; justify-content: center; min-width: 0; }
+.topsteps ol { display: flex; align-items: center; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.topstep { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.topstep-n { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; border: 1px solid var(--line-strong); font: 600 10px/1 var(--font-mono); color: var(--muted); }
+.topstep.is-done .topstep-n { background: var(--ink); border-color: var(--ink); color: #fff; }
+.topstep.is-done { color: var(--ink-soft); }
+.topstep.is-active { color: var(--ink); font-weight: 700; }
+.topstep.is-active .topstep-n { background: var(--violet); border-color: var(--violet); color: #fff; }
+.topstep-sep { width: 30px; height: 1px; background: var(--line-strong); flex-shrink: 0; }
+
+.reset-link {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+.reset-link:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+/* ---------- Layout and shared type ---------- */
+.app {
+  width: min(1220px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 38px 0 76px;
+  min-height: calc(100vh - 140px);
+  outline: none;
+}
+.site-footer {
+  width: min(1220px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 20px 0 30px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.view { animation: view-in 0.38s var(--ease) both; }
+@keyframes view-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--violet);
+  font: 700 11.5px/1.35 var(--font-ui);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; flex-shrink: 0; }
+
+.view-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+.view-heading > div:first-child { min-width: 0; }
+.view-heading h1 {
+  margin: 13px 0 12px;
+  max-width: 850px;
+  font: 400 clamp(34px, 4vw, 52px)/1.07 var(--font-display);
+  letter-spacing: -0.026em;
+}
+.lead { margin: 0; max-width: 690px; color: var(--muted); font-size: 17px; line-height: 1.62; }
+.soft-note { margin: 16px 0 0; max-width: 760px; color: var(--muted); font-size: 13px; line-height: 1.58; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 19px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  font: 600 15px/1.2 var(--font-ui);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.16s var(--ease), background-color 0.16s, border-color 0.16s, box-shadow 0.16s, color 0.16s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn .arrow { font-size: 1.05em; line-height: 1; }
+.btn-lg { padding: 15px 23px; border-radius: 12px; font-size: 16px; }
+.btn-primary { background: var(--violet); color: #fff; box-shadow: 0 12px 26px rgba(91, 53, 199, 0.22); }
+.btn-primary:hover { background: var(--violet-dark); box-shadow: 0 14px 30px rgba(66, 35, 158, 0.28); }
+.btn-secondary { border-color: var(--line-strong); background: rgba(252, 250, 245, 0.5); color: var(--ink); }
+.btn-secondary:hover { border-color: var(--ink); background: var(--card); }
+.btn-danger { background: var(--red); color: #fff; box-shadow: 0 12px 26px rgba(201, 54, 48, 0.2); }
+.btn-danger:hover { background: #a92a25; }
+.btn-danger-soft { background: #f6e1dc; color: #8e231d; }
+.btn-danger-soft:hover { background: #f1d2cb; }
+.link-danger {
+  border: 0;
+  padding: 8px 2px;
+  background: transparent;
+  color: #8c2a23;
+  font: 600 13.5px/1.4 var(--font-ui);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(140, 42, 35, 0.4);
+}
+.link-danger:hover { text-decoration-color: currentColor; }
+
+/* ---------- Start screen ---------- */
+.cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(350px, 0.82fr);
+  align-items: center;
+  gap: clamp(32px, 5.2vw, 76px);
+  min-height: 610px;
+  padding: 18px 0 56px;
+}
+.cover-copy { min-width: 0; }
+.cover-title {
+  margin: 17px 0 24px;
+  font: 400 clamp(48px, 5vw, 74px)/1.01 var(--font-display);
+  letter-spacing: -0.036em;
+}
+.cover-title .c-blue { color: #4b35b7; }
+.cover-title .c-red { color: #c43d35; }
+.cover-lead { margin: 0; max-width: 590px; color: #4f4b5d; font-size: 19px; line-height: 1.62; }
+.cover-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 22px; margin-top: 30px; }
+.cover-meta { display: flex; flex-direction: column; gap: 3px; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.cover-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 38px 0 0;
+  border-top: 1px solid var(--line-strong);
+  max-width: 560px;
+}
+.cover-fact { padding: 16px 18px 0 0; }
+.cover-fact + .cover-fact { padding-left: 18px; border-left: 1px solid var(--line); }
+.cover-fact dt { margin: 0 0 4px; font: 400 29px/1 var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
+.cover-fact dd { margin: 0; color: var(--muted); font-size: 12.5px; }
+
+.cover-art { position: relative; min-width: 0; }
+.art-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #171622;
+  box-shadow: 0 32px 76px rgba(27, 26, 39, 0.25);
+  aspect-ratio: 520 / 560;
+}
+.art-frame svg { display: block; width: 100%; height: 100%; }
+.art-note {
+  position: absolute;
+  left: -26px;
+  bottom: 38px;
+  max-width: 250px;
+  padding: 14px 17px 13px;
+  border: 1px solid rgba(27, 26, 39, 0.08);
+  border-radius: 13px;
+  background: var(--card);
+  box-shadow: 0 18px 36px rgba(15, 14, 24, 0.22);
+}
+.art-note strong { display: block; font: 400 25px/1.1 var(--font-display); letter-spacing: -0.02em; }
+.art-note span { display: block; margin-top: 5px; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+
+.how { margin-top: 22px; padding-top: 34px; border-top: 1px solid var(--line-strong); }
+.section-heading h2 {
+  margin: 9px 0 26px;
+  max-width: 690px;
+  font: 400 clamp(30px, 3.2vw, 44px)/1.12 var(--font-display);
+  letter-spacing: -0.022em;
+}
+.how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.how-step { min-width: 0; padding: 24px 30px 8px 0; border-right: 1px solid var(--line); }
+.how-step + .how-step { padding-left: 30px; }
+.how-step:last-child { padding-right: 0; border-right: 0; }
+.step-num { display: inline-block; color: var(--violet); font: 600 12px/1 var(--font-mono); letter-spacing: 0.08em; }
+.how-step h3 { margin: 15px 0 10px; font: 700 20px/1.28 var(--font-ui); letter-spacing: -0.015em; }
+.how-step p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.62; }
+.mini-ladder { display: grid; gap: 6px; margin: 17px 0 0; max-width: 170px; }
+.mini-ladder-row { display: flex; align-items: center; gap: 4px; }
+.mini-ladder-row i { height: 5px; flex: 1; border-radius: 3px; background: var(--line); }
+.mini-ladder-row.is-on i { background: var(--violet); }
+.mini-ladder-row.is-on i:nth-child(n + 2) { opacity: 0.45; }
+.mini-ladder-row.is-on:nth-child(2) i:nth-child(2) { opacity: 1; }
+.mini-ladder-row.is-on:nth-child(3) i { opacity: 1; }
+.rule-note {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+  padding: 19px 24px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #f8f5ef;
+}
+.rule-badge { flex-shrink: 0; padding: 10px 15px; border-radius: 10px; background: #f8f5ef; color: var(--ink); font: 600 23px/1 var(--font-display); white-space: nowrap; }
+.rule-note p { margin: 0; color: #c9c3d6; font-size: 13.5px; line-height: 1.55; }
+.rule-note strong { color: #fff; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 120;
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  border-radius: 11px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 16px 38px rgba(15, 14, 24, 0.26);
+  font-size: 13.5px;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.2s, transform 0.2s var(--ease);
+}
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 980px) {
+  .cover { grid-template-columns: 1fr; min-height: 0; padding-top: 6px; gap: 40px; }
+  .cover-copy { max-width: 740px; }
+  .cover-art { max-width: 480px; width: 100%; margin: 0 auto; }
+  .art-note { left: 16px; bottom: 18px; }
+  .how-grid { grid-template-columns: 1fr; border-top: 0; }
+  .how-step, .how-step + .how-step { padding: 22px 0 24px; border-right: 0; border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 760px) {
+  .topbar { width: calc(100% - 32px); flex-wrap: wrap; gap: 8px 14px; padding: 11px 0 9px; min-height: 0; }
+  .brand-text small { display: none; }
+  .brand-mark { width: 25px; height: 25px; border-radius: 7px; }
+  .brand-text strong { font-size: 14px; }
+  .reset-link { font-size: 12.5px; }
+  .topsteps { order: 3; flex: 0 0 100%; justify-content: flex-start; }
+  .topsteps ol { width: 100%; gap: 5px; justify-content: space-between; }
+  .topstep { gap: 6px; font-size: 12px; }
+  .topstep-n { width: 21px; height: 21px; font-size: 9.5px; }
+  .topstep-sep { flex: 1; min-width: 6px; max-width: 28px; }
+  .app { width: calc(100% - 32px); padding: 24px 0 54px; }
+  .site-footer { width: calc(100% - 32px); padding-bottom: 22px; }
+  .view-heading { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+  .lead { font-size: 16px; }
+  .cover { padding-bottom: 40px; gap: 32px; }
+  .cover-lead { font-size: 17px; }
+  .cover-actions { margin-top: 24px; }
+  .cover-actions .btn-lg { width: 100%; }
+  .cover-meta { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; }
+  .cover-facts { margin-top: 28px; }
+  .cover-fact { padding-right: 10px; }
+  .cover-fact + .cover-fact { padding-left: 12px; }
+  .cover-fact dt { font-size: 25px; }
+  .cover-fact dd { font-size: 11.5px; }
+  .how { padding-top: 26px; }
+  .rule-note { flex-direction: column; align-items: flex-start; gap: 13px; padding: 18px; }
+  .toast { bottom: 16px; }
+}
+
+@media (max-width: 420px) {
+  .cover-title { font-size: 40px; }
+  .art-note { left: 10px; bottom: 10px; max-width: 210px; padding: 11px 13px; }
+  .art-note strong { font-size: 21px; }
+  .topstep-sep { min-width: 4px; }
+}
+
+@media (max-width: 360px) {
+  .topstep:not(.is-active) > span:last-child { display: none; }
+  .topstep-sep { max-width: none; min-width: 10px; }
+  .brand-text strong { letter-spacing: 0.12em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+</style>
+  <style>/* ---------- Reading and rereading ---------- */
+.reader-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 26px; align-items: start; }
+.reader-rail { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.rail-card { padding: 20px 19px; border: 1px solid var(--line); border-radius: 16px; background: rgba(252, 250, 245, 0.62); }
+.rail-kicker { display: block; color: var(--muted); font: 700 10.5px/1.3 var(--font-ui); letter-spacing: 0.12em; text-transform: uppercase; }
+.ladder-vertical { display: grid; gap: 15px; list-style: none; margin: 17px 0 0; padding: 0; }
+.ladder-item { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
+.ladder-rank { padding-top: 2px; color: var(--violet); font: 600 11px/1 var(--font-mono); }
+.ladder-bars { display: flex; gap: 3px; margin-bottom: 7px; }
+.ladder-bars i { width: 15px; height: 3px; border-radius: 2px; background: var(--line); }
+.ladder-bars i.is-on { background: var(--violet); }
+.ladder-item strong { display: block; font-size: 13.5px; line-height: 1.25; font-weight: 700; }
+.ladder-item small { display: block; margin-top: 2px; color: var(--muted); font-size: 11.5px; line-height: 1.35; }
+.rail-hint { margin: 15px 0 0; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+.rail-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.rail-meta span { padding: 5px 9px; border: 1px solid var(--line); border-radius: 99px; background: rgba(252, 250, 245, 0.55); color: var(--muted); font-size: 11.5px; font-weight: 600; }
+
+.paper {
+  position: relative;
+  min-width: 0;
+  padding: clamp(22px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.paper-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: 600 10.5px/1.3 var(--font-mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.read-block {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 22px;
+  padding: 27px 0 25px;
+  border-bottom: 1px solid var(--line);
+}
+.read-block:last-of-type { border-bottom: 0; }
+.read-block-meta { min-width: 0; }
+.read-num { display: block; margin-bottom: 9px; color: var(--violet); font: 400 27px/1 var(--font-display); letter-spacing: -0.02em; }
+.block-kicker { display: block; color: var(--muted); font: 700 10.5px/1.35 var(--font-ui); letter-spacing: 0.09em; text-transform: uppercase; }
+.read-block .complexity-bars { display: flex; gap: 3px; margin-top: 8px; }
+.complexity-bars i { width: 13px; height: 3px; border-radius: 2px; background: var(--line); }
+.complexity-bars i.is-on { background: var(--violet); }
+.read-block p { margin: 0; color: #232132; font: 400 18px/1.74 var(--font-display); text-wrap: pretty; }
+.reread-paper .read-block { grid-template-columns: 104px minmax(0, 1fr); }
+.reread-paper .read-num { font-size: 23px; }
+.reread-paper .read-block:last-of-type { border-bottom: 1px solid var(--line); }
+
+.paper-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+  padding-top: 25px;
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.paper-cta-copy strong { display: block; font-size: 15px; line-height: 1.35; }
+.paper-cta-copy span { display: block; margin-top: 3px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+
+.para-track { display: flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(252, 250, 245, 0.65); }
+.para-track i { display: block; width: 22px; height: 5px; border-radius: 99px; background: var(--line); }
+.para-track i.is-done { background: var(--violet); }
+.para-track i.is-active { width: 32px; background: var(--ink); }
+.attempt-pill { flex-shrink: 0; padding: 11px 15px; border: 1px solid var(--line); border-radius: 13px; background: rgba(252, 250, 245, 0.7); line-height: 1.25; }
+.attempt-pill span { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.attempt-pill strong { display: inline-block; margin-top: 4px; font: 400 20px/1 var(--font-display); }
+.attempt-pill small { margin-left: 6px; color: var(--muted); font-size: 12px; }
+
+/* ---------- Quiz ---------- */
+.quiz-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 26px; margin-bottom: 20px; }
+.quiz-head > div:first-child { min-width: 0; }
+.quiz-head h1 { margin: 13px 0 12px; max-width: 850px; font: 400 clamp(32px, 3.8vw, 50px)/1.08 var(--font-display); letter-spacing: -0.026em; }
+.quiz-counter { flex-shrink: 0; min-width: 130px; padding: 13px 17px 12px; border: 1px solid var(--line); border-radius: 15px; background: rgba(252, 250, 245, 0.72); text-align: right; line-height: 1; }
+.quiz-counter strong { font: 400 33px/1 var(--font-display); letter-spacing: -0.02em; }
+.quiz-counter .of { color: var(--muted); font: 500 15px/1 var(--font-mono); }
+.quiz-counter small { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
+.quiz-note { display: flex; align-items: flex-start; gap: 13px; padding: 15px 18px; margin-bottom: 24px; border-radius: 14px; background: #ebe5fb; color: #2c2546; font-size: 14px; line-height: 1.55; }
+.quiz-note-mark { display: grid; place-items: center; flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--violet); color: #fff; font: 700 13px/1 Georgia, serif; }
+.quiz-note p { margin: 0; }
+.quiz-block { min-width: 0; padding: clamp(19px, 3vw, 34px); margin-bottom: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 12px 34px rgba(27, 26, 39, 0.045); }
+.quiz-block-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 17px; margin-bottom: 2px; border-bottom: 2px solid var(--ink); }
+.quiz-block-head > div { min-width: 0; }
+.block-tag { display: block; margin-bottom: 8px; color: var(--violet); font: 700 10.5px/1.3 var(--font-ui); letter-spacing: 0.12em; text-transform: uppercase; }
+.quiz-block-head h2 { margin: 0; font: 400 clamp(24px, 2.5vw, 32px)/1.14 var(--font-display); letter-spacing: -0.017em; }
+.attempt-tag { flex-shrink: 0; padding: 7px 11px; border-radius: 99px; background: var(--ink); color: #fff; font: 600 11.5px/1 var(--font-mono); white-space: nowrap; }
+.quiz-block-hint { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+
+.question { min-width: 0; margin: 0; padding: 26px 0 10px; border: 0; }
+.question + .question { margin-top: 14px; padding-top: 26px; border-top: 1px solid var(--line); }
+.question-legend { display: block; width: 100%; padding: 0; margin: 0 0 15px; }
+.q-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.q-num { color: var(--violet); font: 700 10.5px/1.3 var(--font-ui); letter-spacing: 0.12em; text-transform: uppercase; }
+.q-level { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; color: var(--muted); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.level-bars { display: inline-flex; gap: 3px; }
+.level-bars i { width: 11px; height: 3px; border-radius: 2px; background: var(--line); }
+.level-bars i.is-on { background: var(--ink); }
+.q-prompt { display: block; color: var(--ink); font: 600 clamp(16.5px, 1.45vw, 18.5px)/1.46 var(--font-ui); letter-spacing: -0.006em; }
+
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.option { position: relative; display: block; min-width: 0; cursor: pointer; }
+.option input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.opt-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  height: 100%;
+  min-height: 52px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #f6f2ea;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+.option:hover .opt-content { border-color: #a99cde; background: #fbf9f4; }
+.opt-key { display: grid; place-items: center; flex: 0 0 25px; width: 25px; height: 25px; border: 1px solid var(--line-strong); border-radius: 7px; background: #fff; color: var(--muted); font: 600 11px/1 var(--font-mono); }
+.opt-text { padding-top: 1px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.44; }
+.option input:checked + .opt-content { border-color: var(--violet); background: #f0ebfd; box-shadow: inset 0 0 0 1px var(--violet); }
+.option input:checked + .opt-content .opt-key { border-color: var(--violet); background: var(--violet); color: #fff; }
+.option input:focus-visible + .opt-content { outline: 3px solid #3a239f; outline-offset: 2px; }
+.question.is-unanswered .q-num::after { content: " · нет ответа"; color: var(--red); }
+.question.is-unanswered .opt-content { border-color: rgba(201, 54, 48, 0.5); background: #fcf5f1; }
+
+.quiz-submit-panel { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 21px 24px; border-radius: 18px; background: var(--ink); color: #fff; }
+.submit-copy { min-width: 0; }
+.submit-copy strong { display: block; font-size: 15.5px; line-height: 1.35; }
+.submit-copy > span { display: block; margin-top: 4px; color: #bdb7cd; font-size: 12.5px; line-height: 1.45; }
+.form-error { margin: 10px 0 0; color: #ffb8ad; font-size: 13px; font-weight: 600; line-height: 1.45; }
+.quiz-submit-panel .btn-primary { flex-shrink: 0; background: #fff; color: var(--ink); box-shadow: none; }
+.quiz-submit-panel .btn-primary:hover { background: #efe9fb; }
+
+/* ---------- Attempt result ---------- */
+.score-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-bottom: 18px; }
+.score-grid[data-count="1"] { grid-template-columns: minmax(0, 430px); }
+.score-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.score-card { --sc: #7d7787; min-width: 0; padding: 20px 21px 19px; border: 1px solid var(--line); border-top: 4px solid var(--sc); border-radius: 16px; background: var(--card); box-shadow: 0 11px 30px rgba(27, 26, 39, 0.05); }
+.score-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; color: var(--muted); font-size: 11.5px; font-weight: 600; line-height: 1.4; }
+.score-state { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; color: var(--ink); white-space: nowrap; font-weight: 700; }
+.score-state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sc); flex-shrink: 0; }
+.score-big { display: flex; align-items: baseline; gap: 9px; margin: 20px 0 5px; font: 400 clamp(48px, 5vw, 66px)/1 var(--font-display); letter-spacing: -0.04em; }
+.score-big span { color: var(--muted); font: 400 18px/1 var(--font-ui); letter-spacing: 0; }
+.score-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.score-bar { height: 6px; margin: 11px 0 13px; overflow: hidden; border-radius: 99px; background: #eae4da; }
+.score-bar i { display: block; height: 100%; border-radius: inherit; background: var(--sc); }
+.score-verdict { margin: 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.5; }
+.result-note { display: flex; gap: 8px; padding: 15px 17px; margin-bottom: 22px; border: 1px dashed var(--line-strong); border-radius: 12px; background: rgba(252, 250, 245, 0.45); color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+.result-note strong { color: var(--ink); }
+.result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; }
+
+/* ---------- Final round intro ---------- */
+.final-hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(310px, 0.78fr); gap: clamp(28px, 5vw, 64px); align-items: center; margin-bottom: 28px; }
+.final-hero > div { min-width: 0; }
+.final-hero h1 { margin: 14px 0 19px; font: 400 clamp(40px, 5vw, 66px)/1.03 var(--font-display); letter-spacing: -0.03em; }
+.final-hero .lead { max-width: 640px; margin-bottom: 27px; font-size: 17.5px; line-height: 1.64; }
+.final-board { padding: 22px 23px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+.board-head { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 13px; border-bottom: 1px solid var(--line); color: var(--muted); font: 600 10px/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.board-group { padding: 15px 0 12px; border-bottom: 1px solid var(--line); }
+.board-group:last-child { padding-bottom: 2px; border-bottom: 0; }
+.board-group h3 { display: flex; gap: 9px; margin: 0 0 9px; font: 700 13.5px/1.4 var(--font-ui); letter-spacing: -0.005em; }
+.board-group h3 span { flex-shrink: 0; color: var(--violet); font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; }
+.board-item { display: flex; align-items: center; gap: 9px; padding: 4px 0; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.board-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+.board-item strong { color: var(--ink-soft); font-weight: 600; }
+.board-item .board-score { margin-left: auto; color: var(--ink); font-family: var(--font-mono); font-size: 11.5px; }
+.final-rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 8px 0 24px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.final-rule { min-width: 0; padding: 19px 20px 18px 0; }
+.final-rule + .final-rule { padding-left: 20px; border-left: 1px solid var(--line); }
+.final-rule strong { display: block; font: 400 clamp(25px, 2.7vw, 36px)/1.08 var(--font-display); letter-spacing: -0.02em; }
+.final-rule span { display: block; margin-top: 6px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.final-footnote { display: flex; align-items: flex-start; gap: 11px; max-width: 840px; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+.final-footnote::before { content: ""; flex: 0 0 22px; height: 1px; margin-top: 10px; background: var(--line-strong); }
+
+@media (max-width: 980px) {
+  .reader-layout { grid-template-columns: 1fr; }
+  .reader-rail { position: static; flex-direction: row; flex-wrap: wrap; align-items: stretch; }
+  .rail-card { flex: 1 1 100%; }
+  .ladder-vertical { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .rail-meta { align-items: center; }
+  .final-hero { grid-template-columns: 1fr; }
+  .final-board { max-width: 520px; }
+  .score-grid, .score-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .reader-rail .rail-card { display: none; }
+  .reader-rail { gap: 0; }
+  .read-block, .reread-paper .read-block { grid-template-columns: 1fr; gap: 11px; padding: 21px 0 20px; }
+  .read-block-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 11px; }
+  .read-num { margin: 0; font-size: 21px; }
+  .read-block .block-kicker { display: inline; }
+  .read-block .complexity-bars { margin-top: 0; margin-left: auto; }
+  .read-block p { font-size: 17px; line-height: 1.7; }
+  .reread-paper .read-num { font-size: 20px; }
+  .paper-cta { align-items: stretch; flex-direction: column; }
+  .paper-cta .btn-lg { width: 100%; }
+  .reread-cta .link-danger { text-align: left; order: 2; align-self: flex-start; }
+  .quiz-head { flex-direction: column; align-items: flex-start; gap: 15px; margin-bottom: 17px; }
+  .quiz-counter { display: flex; align-items: baseline; gap: 6px; padding: 8px 12px; text-align: left; }
+  .quiz-counter small { margin: 0 0 0 3px; }
+  .quiz-note { margin-bottom: 18px; font-size: 13px; padding: 13px 14px; }
+  .quiz-block { border-radius: 16px; margin-bottom: 16px; }
+  .quiz-block-head { gap: 10px; flex-wrap: wrap; }
+  .options { grid-template-columns: 1fr; }
+  .question { padding-top: 22px; }
+  .question + .question { margin-top: 10px; padding-top: 22px; }
+  .q-top { align-items: flex-start; }
+  .quiz-submit-panel { flex-direction: column; align-items: stretch; gap: 16px; padding: 19px 18px; }
+  .quiz-submit-panel .btn-lg { width: 100%; }
+  .score-grid, .score-grid[data-count="2"], .score-grid[data-count="1"] { grid-template-columns: 1fr; }
+  .score-card { padding: 18px 18px 17px; }
+  .result-actions { flex-direction: column; align-items: stretch; }
+  .result-actions .btn { width: 100%; }
+  .final-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .final-rule { padding: 15px 12px 15px 0; }
+  .final-rule + .final-rule { padding-left: 0; border-left: 0; }
+  .final-rule:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); }
+  .final-rule:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .final-hero .btn-lg { width: 100%; }
+}
+
+@media (max-width: 520px) {
+  .ladder-vertical { grid-template-columns: 1fr; }
+  .paper-topline { font-size: 9.5px; }
+  .final-board { padding: 18px 17px; }
+}
+</style>
+  <style>/* ---------- Finish screen ---------- */
+.finish-hero { max-width: 930px; margin-bottom: 28px; }
+.finish-hero h1 { margin: 14px 0 19px; font: 400 clamp(42px, 5.2vw, 72px)/1.02 var(--font-display); letter-spacing: -0.032em; }
+.finish-hero .lead { max-width: 750px; font-size: 17.5px; line-height: 1.65; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 20px; }
+.kpi-card { min-width: 0; padding: 18px 19px 17px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.kpi-label { margin: 0 0 13px; color: var(--muted); font: 700 10.5px/1.35 var(--font-ui); letter-spacing: 0.12em; text-transform: uppercase; }
+.kpi-value { margin: 0 0 9px; font: 400 clamp(31px, 3vw, 43px)/1 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; }
+.kpi-note { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.48; }
+
+.panel { min-width: 0; padding: clamp(20px, 3.4vw, 38px); margin-bottom: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 16px 44px rgba(27, 26, 39, 0.05); }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; margin-bottom: 22px; }
+.panel-head > div:first-child { min-width: 0; }
+.panel-kicker { margin: 0 0 8px; color: var(--violet); font: 700 10.5px/1.35 var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; }
+.panel h2 { margin: 0 0 10px; font: 400 clamp(27px, 3vw, 39px)/1.12 var(--font-display); letter-spacing: -0.02em; }
+.panel-desc { max-width: 690px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.legend { flex-shrink: 0; width: 255px; padding-top: 3px; }
+.legend-bar { height: 10px; border-radius: 99px; background: linear-gradient(90deg, rgb(201, 54, 48) 0%, rgb(224, 88, 63) 25%, rgb(214, 94, 119) 50%, rgb(154, 88, 214) 75%, rgb(91, 53, 199) 100%); }
+.legend-labels { display: flex; justify-content: space-between; margin-top: 7px; color: var(--muted); font: 500 10.5px/1 var(--font-mono); }
+.legend-caption { margin: 9px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+.legend-caption b { color: var(--ink); font-weight: 600; }
+
+.attempt-switcher { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 13px; padding-top: 19px; margin-bottom: 10px; border-top: 1px solid var(--line); }
+.attempt-switcher > span { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.attempt-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+.attempt-tab { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid var(--line-strong); border-radius: 10px; background: transparent; color: var(--ink); font: 600 12.5px/1 var(--font-ui); cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s; }
+.attempt-tab:hover { background: #f3eee5; transform: translateY(-1px); }
+.attempt-tab small { color: inherit; opacity: 0.6; font: 500 10.5px/1 var(--font-mono); }
+.attempt-tab[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.attempt-summary { margin: 0 0 22px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.attempt-summary strong { color: var(--ink); }
+
+.heat-paragraph + .heat-paragraph { margin-top: 27px; }
+.heat-par-head { display: flex; align-items: baseline; gap: 13px; padding-bottom: 11px; margin-bottom: 12px; border-bottom: 1px solid var(--line-strong); }
+.heat-par-num { flex-shrink: 0; color: var(--violet); font: 600 11px/1.3 var(--font-mono); letter-spacing: 0.05em; }
+.heat-par-head h3 { margin: 0; font: 400 clamp(22px, 2.3vw, 29px)/1.15 var(--font-display); letter-spacing: -0.015em; }
+.heat-grid { display: grid; gap: 9px; }
+.heat-block { --sc: #c9c2b6; --tint: #f3efe6; position: relative; padding: 17px 19px 14px; border-left: 5px solid var(--sc); border-radius: 12px; background: var(--tint); transition: background-color 0.25s, border-color 0.25s; }
+.heat-block.is-missing { border-left-color: #c9c2b6; background: repeating-linear-gradient(135deg, #f0ebe1 0, #f0ebe1 8px, #f8f5ee 8px, #f8f5ee 16px); }
+.heat-block-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 10px; }
+.heat-label { color: #383344; font: 700 10.5px/1.35 var(--font-ui); letter-spacing: 0.11em; text-transform: uppercase; }
+.heat-history { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 5px; max-width: 55%; }
+.history-pip { display: block; width: 19px; height: 6px; border-radius: 99px; background: var(--c); border: 1px solid rgba(27, 26, 39, 0.08); }
+.history-pip.is-current { box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--ink); }
+.heat-block p { margin: 0; color: #211f2c; font: 400 17px/1.7 var(--font-display); text-wrap: pretty; }
+.heat-block-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; padding-top: 9px; border-top: 1px solid rgba(27, 26, 39, 0.11); color: #4a4456; font-size: 11.5px; font-weight: 600; line-height: 1.4; }
+.heat-score { display: inline-flex; align-items: center; gap: 7px; }
+.heat-score::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sc); flex-shrink: 0; }
+.is-missing .heat-score::before { background: #b3ab9d; }
+.heat-footnote { margin: 22px 0 0; padding-top: 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+
+/* ---------- Chart ---------- */
+.chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 26px; margin-bottom: 17px; }
+.chart-head > div:first-child { min-width: 0; }
+.corr-box { flex-shrink: 0; min-width: 230px; max-width: 290px; padding: 15px 17px 14px; border: 1px solid #dcd2f3; border-radius: 15px; background: #f2edfb; }
+.corr-label { display: block; color: var(--violet); font: 700 10px/1.35 var(--font-ui); letter-spacing: 0.11em; text-transform: uppercase; }
+.corr-value { display: block; margin: 6px 0 5px; color: var(--ink); font: 400 33px/1.05 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; }
+.corr-text { display: block; color: #564e68; font-size: 12px; line-height: 1.46; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 2px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.lg-line { display: inline-block; width: 26px; height: 0; border-top: 3px solid var(--ink); }
+.lg-line.is-thin { border-top: 2px solid #b9b0a2; }
+.lg-line.is-dash { border-top: 2px dashed var(--red); }
+.chart-wrap { position: relative; width: 100%; min-height: 360px; margin-top: 4px; }
+.chart-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart-wrap svg text { font-family: var(--font-ui); }
+.avg-point { cursor: default; outline: none; }
+.avg-point .avg-hit { fill: transparent; }
+.avg-point:hover .avg-dot, .avg-point:focus-visible .avg-dot { stroke: var(--ink); stroke-width: 3; }
+.avg-point:focus-visible .avg-halo { opacity: 0.3; }
+.chart-tooltip { position: absolute; z-index: 8; pointer-events: none; width: max-content; max-width: 235px; padding: 11px 13px; border-radius: 10px; background: var(--ink); color: #fff; box-shadow: 0 12px 28px rgba(15, 14, 24, 0.25); font-size: 12px; line-height: 1.45; transform: translate(-50%, calc(-100% - 14px)); }
+.chart-tooltip.is-below { transform: translate(-50%, 16px); }
+.chart-tooltip strong { display: block; margin-bottom: 2px; font-size: 12.5px; }
+.chart-tooltip span { display: block; color: #cfc9dd; }
+.chart-tooltip .tt-main { color: #fff; font-weight: 600; }
+.chart-caption { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.data-details { margin-top: 17px; border-top: 1px solid var(--line); padding-top: 15px; }
+.data-details summary { width: fit-content; color: var(--ink-soft); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+.data-details summary:hover { text-decoration-color: currentColor; }
+.table-scroll { margin-top: 13px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.data-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 12.5px; }
+.data-table th, .data-table td { padding: 9px 11px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.data-table th { background: #f3eee5; color: var(--muted); font: 700 10px/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table td:first-child { white-space: normal; min-width: 180px; }
+.data-table .num { font-family: var(--font-mono); }
+.data-table .cell-dot { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--c); }
+
+/* ---------- Per-block results ---------- */
+.summary-group + .summary-group { margin-top: 25px; }
+.summary-group h3 { display: flex; align-items: baseline; gap: 11px; margin: 0 0 4px; padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); font: 400 clamp(21px, 2.2vw, 27px)/1.2 var(--font-display); letter-spacing: -0.012em; }
+.summary-group h3 span { flex-shrink: 0; color: var(--violet); font: 600 11px/1.3 var(--font-mono); letter-spacing: 0.04em; }
+.summary-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.summary-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+.summary-main { min-width: 0; }
+.summary-name { display: block; margin-bottom: 8px; color: var(--ink-soft); font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+.summary-seq { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.seq-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px 4px 6px; border-radius: 7px; background: var(--tint); color: var(--ink); font: 600 11px/1 var(--font-mono); white-space: nowrap; }
+.seq-pill i { display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.seq-arrow { color: var(--line-strong); font-size: 11px; }
+.summary-last { flex-shrink: 0; text-align: right; line-height: 1.25; }
+.summary-last strong { display: block; font: 400 25px/1 var(--font-display); letter-spacing: -0.02em; }
+.summary-last span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; font-weight: 600; }
+.finish-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 23px; }
+
+/* ---------- Modal ---------- */
+body.modal-open { overflow: hidden; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgba(17, 16, 28, 0.58); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: fade-in 0.18s ease both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.modal { position: relative; width: min(100%, 470px); padding: 28px 28px 24px; border-radius: 20px; background: var(--card); box-shadow: 0 32px 80px rgba(10, 9, 18, 0.35); animation: modal-in 0.22s var(--ease) both; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+.modal-close { position: absolute; top: 13px; right: 13px; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; }
+.modal-close:hover { background: #f0ebe2; color: var(--ink); }
+.modal .eyebrow { font-size: 10.5px; }
+.modal h2 { margin: 13px 0 10px; padding-right: 22px; font: 400 clamp(27px, 3vw, 35px)/1.12 var(--font-display); letter-spacing: -0.02em; }
+.modal-body { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.62; }
+.modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+
+@media (max-width: 1000px) {
+  .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chart-head { flex-direction: column; gap: 15px; }
+  .corr-box { max-width: none; width: 100%; }
+  .corr-value { display: inline-block; margin: 4px 12px 0 0; }
+  .corr-text { display: inline; }
+}
+
+@media (max-width: 760px) {
+  .finish-hero h1 { font-size: clamp(38px, 10.5vw, 54px); }
+  .finish-hero .lead { font-size: 16px; }
+  .kpi-row { gap: 9px; margin-bottom: 15px; }
+  .kpi-card { padding: 14px 13px 13px; border-radius: 13px; }
+  .kpi-label { margin-bottom: 10px; font-size: 9.5px; letter-spacing: 0.09em; }
+  .kpi-value { font-size: 28px; margin-bottom: 7px; }
+  .kpi-note { font-size: 11px; line-height: 1.42; }
+  .panel { padding: 18px 15px; border-radius: 16px; margin-bottom: 14px; }
+  .panel-head { flex-direction: column; gap: 15px; margin-bottom: 17px; }
+  .legend { width: 100%; }
+  .panel-desc { font-size: 13px; }
+  .attempt-switcher { align-items: flex-start; flex-direction: column; gap: 9px; }
+  .attempt-tabs { width: 100%; }
+  .attempt-tab { padding: 8px 10px; font-size: 12px; }
+  .heat-block { padding: 14px 13px 12px; border-left-width: 4px; border-radius: 10px; }
+  .heat-block-head { align-items: flex-start; gap: 8px; }
+  .heat-history { max-width: 48%; gap: 4px; }
+  .history-pip { width: 14px; height: 5px; }
+  .heat-block p { font-size: 16px; line-height: 1.66; }
+  .heat-block-foot { align-items: flex-start; flex-direction: column; gap: 4px; font-size: 11px; }
+  .heat-par-head { gap: 9px; }
+  .chart-wrap { min-height: 320px; margin-left: -6px; margin-right: -6px; width: calc(100% + 12px); }
+  .chart-legend { gap: 7px 13px; font-size: 11.5px; }
+  .corr-box { padding: 13px 14px; }
+  .corr-value { font-size: 29px; }
+  .summary-row { align-items: flex-start; gap: 10px; }
+  .summary-name { font-size: 12.5px; }
+  .summary-seq { gap: 4px; }
+  .seq-pill { padding: 4px 6px 4px 5px; font-size: 10.5px; }
+  .summary-last strong { font-size: 22px; }
+  .finish-actions { flex-direction: column; align-items: stretch; }
+  .finish-actions .btn { width: 100%; }
+  .modal { padding: 23px 20px 20px; border-radius: 17px; }
+  .modal-actions { flex-direction: column-reverse; }
+  .modal-actions .btn { width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .kpi-row { grid-template-columns: 1fr; }
+  .attempt-switcher > span { font-size: 12px; }
+}
+
+@media print {
+  .site-header, .site-footer, .finish-actions, .attempt-switcher, .data-details, .toast, #modal-root { display: none !important; }
+  body { background: #fff; }
+  .app { width: 100%; padding: 0; }
+  .panel, .kpi-card { box-shadow: none; break-inside: avoid; }
+  .heat-block { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#app">Перейти к содержанию</a>
+
+  <header class="site-header" id="site-header">
+    <div class="topbar">
+      <div class="brand" aria-label="Спектр — лаборатория чтения">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="brand-text"><strong>СПЕКТР</strong><small>лаборатория чтения</small></span>
+      </div>
+      <nav class="topsteps" id="topsteps" aria-label="Этапы работы" hidden></nav>
+      <button class="reset-link" id="reset-top" type="button" data-action="ask-reset">Начать заново</button>
+    </div>
+  </header>
+
+  <main id="app" class="app" tabindex="-1"><h1 class="visually-hidden">Почему небо синее, а закат красный</h1></main>
+
+  <footer class="site-footer">
+    <span>Спектр · тренажёр вдумчивого чтения</span>
+    <span>Глава 01 · Физика света</span>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>/* Содержание главы. Правильные ответы используются только для подсчёта и нигде не выводятся. */
+(function () {
+  'use strict';
+
+  const KICKERS = [
+    { name: 'Основа', bars: 1, note: 'главные понятия' },
+    { name: 'Углубление', bars: 3, note: 'связи и механизмы' },
+    { name: 'Тонкости', bars: 5, note: 'пределы и синтез' }
+  ];
+
+  const Q_LEVELS = [
+    { name: 'Узнавание', bars: 1 },
+    { name: 'Понимание', bars: 2 },
+    { name: 'Применение', bars: 3 },
+    { name: 'Анализ', bars: 4 }
+  ];
+
+  function Q(prompt, options, correct) {
+    return {
+      prompt: prompt,
+      options: options.map(function (text, index) {
+        return { text: text, correct: index === correct };
+      })
+    };
+  }
+
+  window.SPEKTR = {
+    title: 'Почему небо синее, а закат красный',
+    chapterLabel: 'Глава 01 · Физика света',
+    KICKERS: KICKERS,
+    Q_LEVELS: Q_LEVELS,
+    Q: Q,
+    paragraphs: []
+  };
+})();
+</script>
+  <script>/* Параграф 1. Свет, который умеет распадаться на цвета */
+(function () {
+  'use strict';
+  const S = window.SPEKTR;
+  const Q = S.Q;
+
+  S.paragraphs.push({
+    id: 'p1',
+    num: 1,
+    title: 'Свет, который умеет распадаться на цвета',
+    lead: 'Начнём с простого: белый луч — не один цвет, а смесь. Присмотримся, как физики научились её разделять.',
+    blocks: [
+      {
+        id: 'p1b1',
+        title: 'Смесь волн и ощущение белого',
+        text: 'Солнечный свет кажется бесцветным, но это обманчивое впечатление. В нём одновременно смешаны волны, которые наш глаз воспринимает как красные, оранжевые, жёлтые, зелёные, голубые и фиолетовые. Когда все они попадают в глаз вместе, мозг складывает их в ощущение белого цвета. Цвет возникает не в самом свете, а на встрече волны с нашим зрением: длина волны определяет, какой оттенок мы увидим.',
+        questions: [
+          Q('Что происходит, когда все видимые волны солнечного света одновременно попадают в глаз?',
+            ['Мозг воспринимает их как белый цвет', 'Глаз различает только самую длинную волну — красную', 'Свет становится невидимым', 'Возникает только фиолетовый оттенок'], 0),
+          Q('Почему солнечный свет называют смесью цветов, хотя он выглядит бесцветным?',
+            ['Все волны имеют одинаковую длину', 'Разные длины волн неразличимы по отдельности, а вместе создают ощущение белого', 'Глаз перестаёт реагировать на смешанный свет', 'В солнечном свете нет длинных волн'], 1),
+          Q('Луч белого света пропустили через фильтр, который задерживает все волны, кроме синих. Что изменится?',
+            ['Свет станет белым, потому что волны смешаются', 'В глаз попадут только короткие волны, и свет будет восприниматься синим', 'Исчезнут все волны', 'Появится красный оттенок'], 1),
+          Q('Какое утверждение точнее всего соответствует идее абзаца о природе цвета?',
+            ['Цвет существует только в солнечном свете и не зависит от наблюдателя', 'Любой свет с одинаковой яркостью кажется белым', 'Глаз создаёт волны, а свет только отражает их', 'Цвет — результат взаимодействия излучения с восприятием, а не свойство света до встречи с глазом'], 3)
+        ]
+      },
+      {
+        id: 'p1b2',
+        title: 'Длины волн и призма',
+        text: 'Видимый диапазон занимает лишь узкую полосу электромагнитных волн — примерно от 380 нм у фиолетового края до 740 нм у красного. Нанометр — это миллиардная доля метра, поэтому длины световых волн удобнее сравнивать именно в таких единицах. В вакууме все эти волны летят с одной и той же скоростью — около 300 000 км/с, — но в стекле или воде их скорость становится разной. Из-за этого белый луч при входе в призму распадается на цветную полосу: каждая длина волны преломляется под своим углом.',
+        questions: [
+          Q('Какой диапазон длин волн соответствует видимому свету?',
+            ['От 380 до 740 нм', 'От 38 до 74 нм', 'От 3800 до 7400 нм', 'От 1 до 10 нм'], 0),
+          Q('Почему белый луч распадается в призме на цвета?',
+            ['Призма поглощает все цвета, кроме одного', 'Цвета возникают из-за нагрева призмы', 'Призма отражает свет обратно к источнику', 'Разные длины волн преломляются под разными углами'], 3),
+          Q('Волна имеет длину 450 нм, другая — 700 нм. Что можно сказать об их цвете в видимом диапазоне?',
+            ['Первая ближе к синему краю спектра, вторая — к красному', 'Обе невидимы', 'Первая красная, вторая фиолетовая', 'Обе относятся к инфракрасному излучению'], 0),
+          Q('Почему в вакууме все цвета летят с одинаковой скоростью, а в стекле разделяются по углу преломления?',
+            ['В вакууме все волны движутся с одной скоростью, а в среде разные длины волн замедляются по-разному', 'В вакууме волны не взаимодействуют друг с другом, а стекло меняет их длину', 'В стекле свет движется быстрее, чем в вакууме', 'Стекло отражает только фиолетовую часть'], 0)
+        ]
+      },
+      {
+        id: 'p1b3',
+        title: 'Почему фиолетовый отклоняется сильнее',
+        text: 'Почему фиолетовый луч отклоняется сильнее красного? Дело в том, как свет взаимодействует с электронами вещества. В вакууме электромагнитная волна идёт с максимальной скоростью, а в среде она взаимодействует с заряженными частицами и немного замедляется. Коротковолновое излучение сильнее раскачивает электроны, поэтому среда сильнее тормозит его: показатель преломления n = c/v для фиолетового света больше, чем для красного. Это явление называют дисперсией. Оно объясняет не только радугу в призме, но и то, почему разные цвета по-разному ведут себя, когда свет встречает вещество.',
+        questions: [
+          Q('Что такое дисперсия света в этом абзаце?',
+            ['Отражение света от гладкой поверхности', 'Поглощение света стеклом', 'Разложение света на цвета из-за зависимости скорости в среде от длины волны', 'Рассеяние света на пылинках'], 2),
+          Q('Что означает формула n = c/v?',
+            ['n — это длина волны в среде', 'Отношение частоты к длине волны', 'Скорость света в вакууме, делённая на длину волны', 'Показатель преломления показывает, во сколько раз скорость света в вакууме больше скорости в среде'], 3),
+          Q('Почему фиолетовый луч отклоняется сильнее красного?',
+            ['Фиолетовый свет не взаимодействует с веществом', 'Короткие волны сильнее взаимодействуют с электронами среды, поэтому для них n больше', 'Красный свет имеет большую частоту', 'В стекле фиолетовый свет движется быстрее красного'], 1),
+          Q('Сравним красный и фиолетовый лучи в одном и том же стекле. Какое соотношение скоростей верно?',
+            ['Скорость фиолетового больше скорости красного', 'Скорость фиолетового меньше скорости красного, потому что n у фиолетового больше', 'Скорости равны, потому что среда одна', 'Нельзя сравнить без длины призмы'], 1)
+        ]
+      }
+    ]
+  });
+})();
+</script>
+  <script>/* Параграф 2. Как воздух отбирает синий */
+(function () {
+  'use strict';
+  const S = window.SPEKTR;
+  const Q = S.Q;
+
+  S.paragraphs.push({
+    id: 'p2',
+    num: 2,
+    title: 'Как воздух отбирает синий',
+    lead: 'Теперь перенесём тот же вопрос в атмосферу: что происходит, когда свет встречает молекулы воздуха?',
+    blocks: [
+      {
+        id: 'p2b1',
+        title: 'Что такое рассеяние',
+        text: 'Если свет идёт сквозь однородную среду, он не поворачивает. Но стоит на пути волны появиться мелким неоднородностям — пылинке, капле или молекуле, — часть света уходит в сторону. Это и есть рассеяние. Важно не путать его с поглощением: при рассеянии свет не исчезает, а лишь меняет направление. Именно поэтому мы видим не только сам источник света, но и освещённый им воздух вокруг.',
+        questions: [
+          Q('Что происходит со светом при рассеянии?',
+            ['Он полностью поглощается и превращается в тепло', 'Он меняет направление, не исчезая', 'Он перестаёт быть волной', 'Он движется только назад к источнику'], 1),
+          Q('Чем рассеяние отличается от поглощения?',
+            ['При рассеянии свет сохраняется, но уходит в другом направлении; при поглощении его энергия переходит среде', 'Поглощение всегда происходит только в вакууме', 'Рассеяние бывает только у чёрных тел', 'Отличий между рассеянием и поглощением нет'], 0),
+          Q('Почему днём мы видим луч фонарика в туманном воздухе, хотя между нами и фонариком нет твёрдой преграды?',
+            ['Воздух излучает собственный свет', 'Свет отражается от Луны', 'Луч становится видимым из-за поглощения всех волн', 'Часть света рассеивается на неоднородностях и попадает в глаз'], 3),
+          Q('В комнате с абсолютно чистым сухим воздухом без пыли луч лазера почти не виден сбоку. Почему?',
+            ['Лазерный свет не является электромагнитной волной', 'Глаз не воспринимает рассеянный свет', 'Воздух полностью поглощает лазерный луч', 'В такой среде почти нет неоднородностей, способных рассеять свет в сторону'], 3)
+        ]
+      },
+      {
+        id: 'p2b2',
+        title: 'Закон Рэлея',
+        text: 'Молекулы азота и кислорода, из которых почти целиком состоит воздух, в сотни раз меньше длины волны видимого света. Для таких крошечных частиц работает закон Рэлея: интенсивность рассеяния обратно пропорциональна четвёртой степени длины волны, то есть I ∝ 1/λ⁴. Если уменьшить длину волны в два раза, рассеяние вырастет в шестнадцать раз. Поэтому голубой свет с длиной волны около 450 нм воздух рассеивает примерно в шесть раз сильнее красного с длиной волны около 700 нм.',
+        questions: [
+          Q('Как по закону Рэлея интенсивность рассеяния зависит от длины волны?',
+            ['Прямо пропорциональна длине волны', 'Обратно пропорциональна четвёртой степени длины волны', 'Обратно пропорциональна квадрату длины волны', 'Не зависит от длины волны'], 1),
+          Q('Во сколько раз сильнее рассеивается свет с длиной волны 400 нм, чем свет с длиной волны 800 нм?',
+            ['В 2 раза сильнее', 'В 4 раза сильнее', 'В 16 раз сильнее', 'В 8 раз сильнее'], 2),
+          Q('По тексту, голубой свет (около 450 нм) рассеивается сильнее красного (около 700 нм). Примерно во сколько раз?',
+            ['Примерно в 1,5 раза', 'Примерно в 6 раз', 'Примерно в 10 раз', 'Примерно в 60 раз'], 1),
+          Q('Длину волны увеличили в 3 раза. Как изменится интенсивность рассеяния по закону Рэлея?',
+            ['Увеличится в 9 раз', 'Уменьшится в 9 раз', 'Не изменится', 'Уменьшится в 81 раз'], 3)
+        ]
+      },
+      {
+        id: 'p2b3',
+        title: 'Где заканчивается формула Рэлея',
+        text: 'Формула Рэлея описывает идеально мелкие частицы, поэтому она не универсальна. В реальном воздухе всегда есть аэрозоли: пыль, пыльца, капли воды. Когда размер частиц становится сравним с длиной волны или больше неё, рассеяние почти перестаёт зависеть от цвета. Крупные капли рассеивают все видимые волны примерно одинаково, поэтому облака и туман кажутся белыми или серыми. Кроме того, рассеянный свет может рассеяться ещё раз, и ещё раз: в плотной дымке этот многократный процесс перемешивает цвета и делает небо молочно-белёсым. Цвет неба определяется не одной формулой, а соотношением размеров частиц, их количества и длины пути света.',
+        questions: [
+          Q('Почему облака обычно белые, а не голубые?',
+            ['Они состоят из чистого синего льда', 'Они поглощают только синий свет', 'Они находятся выше синего слоя атмосферы', 'Капли намного крупнее длины волны и рассеивают все цвета примерно одинаково'], 3),
+          Q('Какую роль играют аэрозоли в реальном воздухе?',
+            ['Уничтожают солнечный свет', 'Не влияют на цвет неба', 'Меняют картину рассеяния: крупные частицы рассеивают цвета почти одинаково', 'Усиливают зависимость рассеяния от длины волны в миллион раз'], 2),
+          Q('Почему в плотной дымке небо становится молочно-белёсым?',
+            ['Дымка поглощает только красный свет', 'В дымке свет движется быстрее', 'Дымка превращает синий свет в фиолетовый', 'Крупные частицы и многократное рассеяние перемешивают волны разных длин'], 3),
+          Q('Какое утверждение лучше всего обобщает абзац?',
+            ['Чем чище воздух, тем он белее', 'Рассеяние в атмосфере всегда подчиняется закону 1/λ⁴', 'Цвет неба определяется только температурой воздуха', 'Цвет неба зависит от размера и количества частиц, длины пути света и многократности рассеяния'], 3)
+        ]
+      }
+    ]
+  });
+})();
+</script>
+  <script>/* Параграф 3. Небо в полдень, краски на закате */
+(function () {
+  'use strict';
+  const S = window.SPEKTR;
+  const Q = S.Q;
+
+  S.paragraphs.push({
+    id: 'p3',
+    num: 3,
+    title: 'Небо в полдень, краски на закате',
+    lead: 'У нас есть механизм. Осталось применить его к двум разным картинам — дневному небу и закату.',
+    blocks: [
+      {
+        id: 'p3b1',
+        title: 'Дневное небо',
+        text: 'Днём Солнце стоит высоко, и его лучи проходят через атмосферу по сравнительно короткому пути. Воздух рассеивает коротковолновую часть спектра в стороны, и этот голубой свет приходит к нам со всех участков неба. Поэтому, отвернувшись от Солнца, мы видим синеву, а не пустоту. Сам солнечный диск при этом выглядит почти белым или слегка желтоватым: часть синего уже ушла в стороны. Облака, состоящие из крупных капель, рассеивают все цвета вместе и потому кажутся белыми.',
+        questions: [
+          Q('Почему днём небо голубое, если смотреть в сторону от Солнца?',
+            ['Небо само излучает голубой свет', 'Глаз отражает солнечные лучи обратно в небо', 'В глаз попадает коротковолновый свет, рассеянный воздухом в разных направлениях', 'Космос окрашивает атмосферу в голубой цвет'], 2),
+          Q('Почему облака кажутся белыми?',
+            ['Они состоят из чистого синего льда', 'Они поглощают все цвета, кроме белого', 'Они находятся выше синего слоя атмосферы', 'Крупные капли рассеивают все цвета видимого диапазона вместе'], 3),
+          Q('Почему в полдень прямой солнечный диск выглядит почти белым или слегка желтоватым?',
+            ['В полдень Солнце излучает только жёлтый свет', 'Атмосфера в полдень исчезает', 'Глаз днём не различает синий цвет', 'Лучи проходят сравнительно короткий путь, и в них остаётся большая часть видимого спектра'], 3),
+          Q('Чем объясняется разница между голубым небом и белым облаком?',
+            ['Расстоянием до облака', 'Температурой облака', 'Тем, что облако находится ближе к Солнцу', 'Размером рассеивающих частиц: молекулы рассеивают короткие волны сильнее, а крупные капли — все цвета почти одинаково'], 3)
+        ]
+      },
+      {
+        id: 'p3b2',
+        title: 'Длинный путь к закату',
+        text: 'У горизонта Солнце опускается низко, и его лучам приходится пробиваться через гораздо более толстый слой воздуха — до сорока раз более длинный путь, чем в зените. На этом пути коротковолновый свет успевает рассеяться почти полностью, не долетев до наблюдателя. В прямом солнечном луче остаются преимущественно длинные волны — оранжевые и красные. Поэтому заходящее Солнце и подсвеченные им облака становятся багровыми. Небо на противоположной от заката стороне может оставаться голубым: там мы по-прежнему видим свет, рассеянный высокими слоями атмосферы.',
+        questions: [
+          Q('Почему заходящее Солнце красное?',
+            ['Солнце вечером начинает излучать другой спектр', 'Красный свет быстрее движется в вакууме', 'Атмосфера вечером отражает красный свет от Земли', 'На длинном пути сквозь атмосферу короткие волны рассеиваются, и в прямом луче остаются длинные'], 3),
+          Q('Во сколько раз длиннее путь лучей у горизонта по сравнению с зенитом — по тексту?',
+            ['В 2 раза', 'В 4 раза', 'В 10 раз', 'До 40 раз'], 3),
+          Q('Почему облака возле заката могут стать багровыми?',
+            ['Они остывают и меняют цвет', 'Они рассеивают только синий свет', 'Они находятся в тени Луны', 'Их подсвечивает прямой солнечный луч, в котором преобладают длинные волны'], 3),
+          Q('Почему небо на стороне, противоположной закату, может оставаться голубым?',
+            ['Там вообще нет атмосферы', 'Солнце светит туда с другой стороны Земли', 'Это оптическая иллюзия, вызванная Луной', 'Там свет приходит от высоких слоёв атмосферы, где короткие волны всё ещё рассеиваются к наблюдателю'], 3)
+        ]
+      },
+      {
+        id: 'p3b3',
+        title: 'Почему не фиолетовое',
+        text: 'Если короткие волны рассеиваются сильнее всего, почему небо не фиолетовое? Причин сразу несколько. В солнечном спектре фиолетового меньше, чем синего, а человеческий глаз днём заметно чувствительнее к голубому: мозг «взвешивает» приходящий свет по этой чувствительности. Кроме того, фиолетовый сильнее ослабляется уже в верхних слоях атмосферы, а многократное рассеяние перемешивает его с остальными цветами. Итоговый цвет — результат совместного действия трёх факторов: спектра Солнца, рассеяния в атмосфере и чувствительности глаза. Поэтому на большой высоте, где воздуха меньше, небо темнее и синее, а у горизонта оно светлеет.',
+        questions: [
+          Q('Почему небо не кажется фиолетовым, хотя фиолетовые волны короче синих?',
+            ['Фиолетовые волны не рассеиваются в воздухе', 'Фиолетовый цвет не существует в природе', 'Атмосфера полностью отражает фиолетовый свет обратно в космос', 'Фиолетового меньше в спектре Солнца, глаз к нему менее чувствителен, а часть его ослабляется и перемешивается в атмосфере'], 3),
+          Q('Что означает выражение «итоговый цвет — результат произведения трёх функций»?',
+            ['Достаточно знать только длину волны', 'Цвет неба равен произведению температуры и давления', 'Глаз сам умножает длину волны на скорость света', 'Нужно учесть и спектр Солнца, и рассеяние атмосферы, и чувствительность глаза'], 3),
+          Q('Почему в горах на большой высоте небо часто выглядит темнее и синее?',
+            ['Там атмосфера сильнее рассеивает красный свет', 'Там больше облаков', 'Там глаз хуже различает синий цвет', 'Там меньше воздуха над наблюдателем, поэтому рассеяние слабее и цвет становится глубже'], 3),
+          Q('Какой вывод следует из абзаца для объяснения любого цвета неба?',
+            ['Цвет неба зависит только от длины волны', 'Чем короче волна, тем ярче она всегда воспринимается', 'Рассеяние света не имеет значения для восприятия', 'Нельзя объяснять цвет только формулой рассеяния: нужно учитывать источник света, среду и наблюдателя'], 3)
+        ]
+      }
+    ]
+  });
+})();
+</script>
+  <script>(function () {
+  'use strict';
+
+  const K = window.SpektrApp = {};
+  const DATA = window.SPEKTR;
+
+  const CFG = K.CFG = {
+    version: 1,
+    storageKey: 'spektr-reading-chapter-v1',
+    passCorrect: 3,
+    perBlock: 4,
+    threshold: 0.75
+  };
+
+  const COLOR_STOPS = [
+    [0.00, [201, 54, 48]],
+    [0.25, [224, 88, 63]],
+    [0.50, [214, 94, 119]],
+    [0.75, [154, 88, 214]],
+    [1.00, [91, 53, 199]]
+  ];
+
+  K.paragraphs = DATA.paragraphs;
+  K.blocks = [];
+  K.byId = {};
+
+  K.paragraphs.forEach(function (paragraph, pIndex) {
+    paragraph.blocks.forEach(function (block, bIndex) {
+      const kicker = DATA.KICKERS[bIndex];
+      block._pIndex = pIndex;
+      block._bIndex = bIndex;
+      block._num = bIndex + 1;
+      block._kicker = kicker;
+      block.questions.forEach(function (question, qIndex) {
+        question.id = block.id + 'q' + (qIndex + 1);
+        question._blockId = block.id;
+        question._num = qIndex + 1;
+        question._level = DATA.Q_LEVELS[qIndex];
+      });
+      const entry = {
+        block: block,
+        paragraph: paragraph,
+        pIndex: pIndex,
+        bIndex: bIndex,
+        num: bIndex + 1,
+        kicker: kicker
+      };
+      K.blocks.push(entry);
+      K.byId[block.id] = entry;
+    });
+  });
+
+  K.allQuestionCount = function () {
+    return K.blocks.length * CFG.perBlock;
+  };
+
+  K.freshState = function () {
+    return {
+      version: CFG.version,
+      screen: 'start',
+      stage: 'study',
+      paragraphIndex: 0,
+      queue: [],
+      draft: {},
+      history: {},
+      lastResult: null,
+      selectedAttempt: 1,
+      startedAt: null,
+      finishedAt: null
+    };
+  };
+
+  K.state = K.freshState();
+
+  /* ---------- Utilities ---------- */
+  K.esc = function (value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  };
+
+  K.plural = function (n, one, few, many) {
+    const abs = Math.abs(n) % 100;
+    const last = abs % 10;
+    if (abs > 10 && abs < 20) return many;
+    if (last === 1) return one;
+    if (last >= 2 && last <= 4) return few;
+    return many;
+  };
+
+  K.absWord = function (n) { return K.plural(n, 'абзац', 'абзаца', 'абзацев'); };
+  K.attemptWord = function (n) { return K.plural(n, 'попытка', 'попытки', 'попыток'); };
+
+  K.capitalize = function (text) {
+    return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+  };
+
+  K.listAbs = function (nums) {
+    const list = Array.from(new Set(nums)).sort(function (a, b) { return a - b; });
+    if (list.length === 1) return 'абзац ' + list[0];
+    if (list.length === 2) return 'абзацы ' + list[0] + ' и ' + list[1];
+    if (list.length === 3 && list[0] === 1 && list[1] === 2 && list[2] === 3) return 'абзацы 1–3';
+    return 'абзацы ' + list.slice(0, -1).join(', ') + ' и ' + list[list.length - 1];
+  };
+
+  K.fmtPct = function (pct) { return Math.round(pct * 100); };
+  K.fmtSigned = function (value, digits) {
+    const sign = value > 0.0005 ? '+' : value < -0.0005 ? '−' : '';
+    return sign + Math.abs(value).toFixed(digits == null ? 0 : digits).replace('.', ',');
+  };
+  K.fmtR = function (r) {
+    if (r === null) return 'r = —';
+    return 'r = ' + (r < 0 ? '−' : '+') + Math.abs(r).toFixed(2).replace('.', ',');
+  };
+
+  K.reducedMotion = function () {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  };
+
+  K.arrow = '<span class="arrow" aria-hidden="true">→</span>';
+
+  /* ---------- Deterministic option order ---------- */
+  function hashString(text) {
+    let hash = 2166136261;
+    for (let i = 0; i < text.length; i += 1) {
+      hash ^= text.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return hash >>> 0;
+  }
+
+  function mulberry32(seed) {
+    let value = seed >>> 0;
+    return function () {
+      value = (value + 0x6D2B79F5) | 0;
+      let t = Math.imul(value ^ (value >>> 15), 1 | value);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  K.optionOrder = function (question, attemptNo) {
+    const order = question.options.map(function (_, index) { return index; });
+    const rng = mulberry32(hashString(question.id + '|' + attemptNo));
+    for (let i = order.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = order[i];
+      order[i] = order[j];
+      order[j] = tmp;
+    }
+    return order;
+  };
+
+  /* ---------- Attempts ---------- */
+  K.historyOf = function (blockId) {
+    return K.state.history[blockId] || [];
+  };
+
+  K.nextAttemptNo = function (blockId) {
+    return K.historyOf(blockId).length + 1;
+  };
+
+  K.attemptOf = function (blockId, attemptNo) {
+    return K.historyOf(blockId).find(function (item) { return item.attempt === attemptNo; }) || null;
+  };
+
+  K.lastAttempt = function (blockId) {
+    const history = K.historyOf(blockId);
+    return history.length ? history[history.length - 1] : null;
+  };
+
+  K.recordAttempt = function (blockId, correct, total, stage) {
+    const history = K.state.history[blockId] || (K.state.history[blockId] = []);
+    const record = {
+      stage: stage,
+      correct: correct,
+      total: total,
+      pct: correct / total,
+      attempt: history.length + 1,
+      ts: Date.now()
+    };
+    history.push(record);
+    return record;
+  };
+
+  /* ---------- Colour scale: 0% red -> 100% violet ---------- */
+  function blend(a, b, t) {
+    return Math.round(a + (b - a) * t);
+  }
+
+  K.scoreRGB = function (pct) {
+    const value = Math.max(0, Math.min(1, Number(pct) || 0));
+    for (let i = 0; i < COLOR_STOPS.length - 1; i += 1) {
+      const left = COLOR_STOPS[i];
+      const right = COLOR_STOPS[i + 1];
+      if (value <= right[0]) {
+        const t = (value - left[0]) / (right[0] - left[0]);
+        return [
+          blend(left[1][0], right[1][0], t),
+          blend(left[1][1], right[1][1], t),
+          blend(left[1][2], right[1][2], t)
+        ];
+      }
+    }
+    return COLOR_STOPS[COLOR_STOPS.length - 1][1].slice();
+  };
+
+  K.scoreColor = function (pct) {
+    const rgb = K.scoreRGB(pct);
+    return 'rgb(' + rgb[0] + ', ' + rgb[1] + ', ' + rgb[2] + ')';
+  };
+
+  K.tintColor = function (pct, strength) {
+    const rgb = K.scoreRGB(pct);
+    const amount = strength == null ? 0.24 : strength;
+    const base = [252, 250, 245];
+    return 'rgb(' +
+      blend(base[0], rgb[0], amount) + ', ' +
+      blend(base[1], rgb[1], amount) + ', ' +
+      blend(base[2], rgb[2], amount) + ')';
+  };
+
+  /* ---------- Statistics ---------- */
+  K.pearson = function (xs, ys) {
+    const n = xs.length;
+    if (n < 2 || ys.length !== n) return null;
+    let meanX = 0;
+    let meanY = 0;
+    for (let i = 0; i < n; i += 1) { meanX += xs[i]; meanY += ys[i]; }
+    meanX /= n;
+    meanY /= n;
+    let numerator = 0;
+    let varX = 0;
+    let varY = 0;
+    for (let i = 0; i < n; i += 1) {
+      const dx = xs[i] - meanX;
+      const dy = ys[i] - meanY;
+      numerator += dx * dy;
+      varX += dx * dx;
+      varY += dy * dy;
+    }
+    if (varX === 0 || varY === 0) return null;
+    return Math.max(-1, Math.min(1, numerator / Math.sqrt(varX * varY)));
+  };
+
+  K.corrInterpretation = function (r) {
+    if (r === null) return 'Недостаточно разброса данных, чтобы оценить связь.';
+    const abs = Math.abs(r);
+    if (abs < 0.2) return 'Связь почти не выражена: результат слабо зависит от номера попытки.';
+    const strength = abs < 0.4 ? 'Слабая' : abs < 0.6 ? 'Умеренная' : abs < 0.8 ? 'Заметная' : 'Сильная';
+    const direction = r > 0 ? 'положительная' : 'отрицательная';
+    const tail = r > 0
+      ? 'чем больше номер попытки, тем выше результат.'
+      : 'чем больше номер попытки, тем ниже результат.';
+    return strength + ' ' + direction + ' связь: ' + tail + ' Это описание ваших данных, а не доказательство причины.';
+  };
+
+  K.wordForAttempts = function (r) {
+    return K.attemptWord(Math.round(r));
+  };
+
+  K.computeStats = function () {
+    const state = K.state;
+    const perBlock = [];
+    const attempts = [];
+
+    K.blocks.forEach(function (entry) {
+      const block = entry.block;
+      const history = K.historyOf(block.id);
+      history.forEach(function (item) {
+        attempts.push({
+          blockId: block.id,
+          paragraphNum: entry.paragraph.num,
+          blockNum: entry.num,
+          attempt: item.attempt,
+          stage: item.stage,
+          correct: item.correct,
+          total: item.total,
+          pct: item.pct,
+          ts: item.ts
+        });
+      });
+      perBlock.push({
+        entry: entry,
+        history: history,
+        first: history.length ? history[0] : null,
+        last: history.length ? history[history.length - 1] : null
+      });
+    });
+
+    const withFirst = perBlock.filter(function (item) { return item.first; });
+    const withLast = perBlock.filter(function (item) { return item.last; });
+    const avgFirst = withFirst.length ? withFirst.reduce(function (sum, item) { return sum + item.first.pct; }, 0) / withFirst.length : 0;
+    const avgLast = withLast.length ? withLast.reduce(function (sum, item) { return sum + item.last.pct; }, 0) / withLast.length : 0;
+    const atThreshold = withLast.filter(function (item) { return item.last.correct >= CFG.passCorrect; }).length;
+    const totalAttempts = attempts.length;
+    const extraAttempts = Math.max(0, totalAttempts - K.blocks.length * 2);
+    const maxAttempts = Math.max(1, perBlock.reduce(function (max, item) { return Math.max(max, item.history.length); }, 1));
+    const r = K.pearson(attempts.map(function (item) { return item.attempt; }), attempts.map(function (item) { return item.pct; }));
+
+    return {
+      perBlock: perBlock,
+      attempts: attempts,
+      totalAttempts: totalAttempts,
+      extraAttempts: extraAttempts,
+      avgFirst: avgFirst,
+      avgLast: avgLast,
+      growth: avgLast - avgFirst,
+      atThreshold: atThreshold,
+      maxAttempts: maxAttempts,
+      r: r
+    };
+  };
+
+  /* ---------- Persistence ---------- */
+  K.saveState = function () {
+    try {
+      window.localStorage.setItem(CFG.storageKey, JSON.stringify(K.state));
+    } catch (error) { /* storage may be unavailable in a sandboxed preview */ }
+  };
+
+  K.loadState = function () {
+    try {
+      const raw = window.localStorage.getItem(CFG.storageKey);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      const screens = ['start', 'read', 'quiz', 'attemptResult', 'reread', 'finalIntro', 'finish'];
+      if (!parsed || parsed.version !== CFG.version || screens.indexOf(parsed.screen) === -1) return false;
+      const merged = Object.assign(K.freshState(), parsed);
+      if (!merged.history || typeof merged.history !== 'object') merged.history = {};
+      if (!merged.draft || typeof merged.draft !== 'object') merged.draft = {};
+      if (!Array.isArray(merged.queue)) merged.queue = [];
+      merged.queue = merged.queue.filter(function (id) { return !!K.byId[id]; });
+      merged.paragraphIndex = Math.max(0, Math.min(K.paragraphs.length - 1, Number(merged.paragraphIndex) || 0));
+      merged.selectedAttempt = Math.max(1, Number(merged.selectedAttempt) || 1);
+      if (['read', 'reread', 'quiz', 'attemptResult'].indexOf(merged.screen) !== -1 && merged.queue.length === 0 && merged.screen !== 'read') {
+        // a saved quiz without a queue cannot be resumed meaningfully
+        if (merged.screen !== 'attemptResult') return false;
+      }
+      K.state = merged;
+      return true;
+    } catch (error) {
+      return false;
+    }
+  };
+
+  K.clearSavedState = function () {
+    try { window.localStorage.removeItem(CFG.storageKey); } catch (error) { /* ignore */ }
+  };
+
+  /* ---------- Toast ---------- */
+  let toastTimer = null;
+  K.toast = function (message) {
+    const node = document.getElementById('toast');
+    if (!node) return;
+    node.textContent = message;
+    node.classList.add('is-visible');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { node.classList.remove('is-visible'); }, 2800);
+  };
+
+  /* ---------- Header and screen switching ---------- */
+  K.renderHeader = function () {
+    const state = K.state;
+    const activeIndex = state.screen === 'start' ? -1 : state.screen === 'finish' ? 2 : state.stage === 'final' ? 1 : 0;
+    const stepsNode = document.getElementById('topsteps');
+    const resetNode = document.getElementById('reset-top');
+
+    resetNode.hidden = false;
+    resetNode.textContent = state.screen === 'finish' ? 'Пройти заново' : 'Начать заново';
+
+    if (activeIndex < 0) {
+      stepsNode.hidden = true;
+      stepsNode.innerHTML = '';
+      return;
+    }
+
+    const steps = [
+      { n: '01', label: 'Глава' },
+      { n: '02', label: 'Контрольный круг' },
+      { n: '03', label: 'Результат' }
+    ];
+    const parts = [];
+    steps.forEach(function (step, index) {
+      const cls = index === activeIndex ? 'is-active' : index < activeIndex ? 'is-done' : '';
+      parts.push('<li class="topstep ' + cls + '"' + (index === activeIndex ? ' aria-current="step"' : '') + '>' +
+        '<span class="topstep-n" aria-hidden="true">' + step.n + '</span><span>' + step.label + '</span></li>');
+      if (index < steps.length - 1) parts.push('<li class="topstep-sep" aria-hidden="true"></li>');
+    });
+    stepsNode.innerHTML = '<ol>' + parts.join('') + '</ol>';
+    stepsNode.hidden = false;
+  };
+
+  K.renderApp = function (focusMain) {
+    if (K.cleanupChart) K.cleanupChart();
+
+    const state = K.state;
+    const main = document.getElementById('app');
+    const view = K.views[state.screen] || K.views.start;
+    K.renderHeader();
+    main.innerHTML = view();
+    if (state.screen === 'finish' && K.afterFinishRender) K.afterFinishRender();
+    if (state.screen === 'quiz' && K.updateQuizProgress) K.updateQuizProgress();
+    K.saveState();
+
+    if (focusMain) {
+      main.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  };
+
+  K.views = {};
+})();
+</script>
+  <script>(function () {
+  'use strict';
+  const K = window.SpektrApp;
+  const DATA = window.SPEKTR;
+
+  function bars(count, total, className) {
+    const items = [];
+    for (let i = 1; i <= total; i += 1) {
+      items.push('<i' + (i <= count ? ' class="' + (className || 'is-on') + '"' : '') + '></i>');
+    }
+    return items.join('');
+  }
+  K.levelBarsHTML = bars;
+
+  function readBlockHTML(blockId) {
+    const entry = K.byId[blockId];
+    const block = entry.block;
+    return '<section class="read-block" data-block="' + block.id + '">' +
+      '<div class="read-block-meta">' +
+        '<span class="read-num" aria-hidden="true">0' + entry.num + '</span>' +
+        '<div>' +
+          '<span class="block-kicker">Абзац ' + entry.num + ' · ' + entry.kicker.name + '</span>' +
+          '<span class="complexity-bars" aria-hidden="true">' + bars(entry.kicker.bars, 5) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<p>' + K.esc(block.text) + '</p>' +
+    '</section>';
+  }
+
+  K.views.start = function () {
+    const blockCount = K.blocks.length;
+    const questionCount = K.allQuestionCount();
+    const paragraphCount = K.paragraphs.length;
+
+    return '<section class="view start-view">' +
+      '<div class="cover">' +
+        '<div class="cover-copy">' +
+          '<p class="eyebrow">' + K.esc(DATA.chapterLabel) + '</p>' +
+          '<h1 class="cover-title">Почему небо<br><span class="c-blue">синее</span>, а закат<br><span class="c-red">красный</span></h1>' +
+          '<p class="cover-lead">Глава-тренажёр о том, как свет становится цветом. Читайте параграфы, отвечайте на вопросы по абзацам и смотрите, как ваш результат меняется от попытки к попытке.</p>' +
+          '<div class="cover-actions">' +
+            '<button class="btn btn-primary btn-lg" type="button" data-action="start">Начать главу ' + K.arrow + '</button>' +
+            '<div class="cover-meta"><span>≈ 25–35 минут</span><span>прогресс сохраняется в браузере</span></div>' +
+          '</div>' +
+          '<dl class="cover-facts">' +
+            '<div class="cover-fact"><dt>' + paragraphCount + '</dt><dd>параграфа</dd></div>' +
+            '<div class="cover-fact"><dt>' + blockCount + '</dt><dd>абзацев</dd></div>' +
+            '<div class="cover-fact"><dt>' + questionCount + '</dt><dd>вопросов</dd></div>' +
+          '</dl>' +
+        '</div>' +
+        '<aside class="cover-art" aria-label="Схема: солнечный луч входит в атмосферу и распадается на спектр">' +
+          '<div class="art-frame">' +
+            '<svg viewBox="0 0 520 560" role="img" aria-label="Солнце, белый луч и пять цветных дуг рассеянного света над линией горизонта">' +
+              '<defs>' +
+                '<radialGradient id="sun-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F5B55C" stop-opacity=".55"/><stop offset="1" stop-color="#F5B55C" stop-opacity="0"/></radialGradient>' +
+              '</defs>' +
+              '<rect width="520" height="560" fill="#171622"/>' +
+              '<g opacity=".07" stroke="#fff" stroke-width="1"><path d="M90 0V560M180 0V560M270 0V560M360 0V560M450 0V560M0 100H520M0 200H520M0 300H520M0 400H520"/></g>' +
+              '<text x="34" y="46" fill="#948DA8" font-size="11" letter-spacing="2.2" font-family="Segoe UI, Arial, sans-serif">ГЛАВА 01 / ОПТИКА</text>' +
+              '<text x="486" y="46" text-anchor="end" fill="#948DA8" font-size="11" letter-spacing="1.2" font-family="Cascadia Mono, Consolas, monospace">380—740 нм</text>' +
+              '<circle cx="382" cy="156" r="132" fill="url(#sun-glow)"/>' +
+              '<circle cx="382" cy="156" r="78" fill="none" stroke="#F4B35B" stroke-opacity=".22"/>' +
+              '<circle cx="382" cy="156" r="56" fill="#F4B35B"/>' +
+              '<g fill="none" stroke-width="3.2" stroke-linecap="round">' +
+                '<path d="M340 197 C250 255 210 340 248 472" stroke="#C93630"/>' +
+                '<path d="M330 187 C223 252 184 345 220 472" stroke="#E0583F"/>' +
+                '<path d="M320 177 C196 249 158 350 192 472" stroke="#D65E77"/>' +
+                '<path d="M310 167 C169 246 132 355 164 472" stroke="#9A58D6"/>' +
+                '<path d="M300 157 C142 243 106 360 136 472" stroke="#B7A4FF"/>' +
+              '</g>' +
+              '<path d="M382 156 L252 336" fill="none" stroke="#FCFAF5" stroke-width="3.5" stroke-linecap="round"/>' +
+              '<circle cx="252" cy="336" r="19" fill="#FCFAF5" fill-opacity=".12"/>' +
+              '<circle cx="252" cy="336" r="6" fill="#FCFAF5"/>' +
+              '<path d="M0 480 Q260 424 520 480 L520 560 L0 560 Z" fill="#0D0C15"/>' +
+              '<path d="M0 480 Q260 424 520 480" fill="none" stroke="#4B4661" stroke-width="1.5"/>' +
+              '<text x="486" y="538" text-anchor="end" fill="#5E5877" font-size="10" letter-spacing="1.4" font-family="Cascadia Mono, Consolas, monospace">СПЕКТР · 5 ЦВЕТОВ</text>' +
+            '</svg>' +
+          '</div>' +
+          '<div class="art-note"><strong>I ∝ 1/λ⁴</strong><span>закон Рэлея: короткие волны рассеиваются сильнее</span></div>' +
+        '</aside>' +
+      '</div>' +
+
+      '<section class="how" aria-labelledby="how-title">' +
+        '<div class="section-heading"><p class="eyebrow">Как устроено занятие</p><h2 id="how-title">Три круга внимания к одному тексту</h2></div>' +
+        '<div class="how-grid">' +
+          '<article class="how-step">' +
+            '<span class="step-num">01</span>' +
+            '<h3>Читаете параграф</h3>' +
+            '<p>В каждом параграфе три абзаца. Сложность растёт от первого к третьему, но внутри одного абзаца остаётся одинаковой.</p>' +
+            '<div class="mini-ladder" aria-hidden="true"><div class="mini-ladder-row is-on"><i></i><i></i><i></i></div><div class="mini-ladder-row is-on"><i></i><i></i><i></i></div><div class="mini-ladder-row is-on"><i></i><i></i><i></i></div></div>' +
+          '</article>' +
+          '<article class="how-step">' +
+            '<span class="step-num">02</span>' +
+            '<h3>Отвечаете без подсказок</h3>' +
+            '<p>После параграфа — 12 вопросов, по четыре на абзац. Сложность вопросов растёт, а правильные ответы не показываются: вы видите только долю верных по каждому абзацу.</p>' +
+          '</article>' +
+          '<article class="how-step">' +
+            '<span class="step-num">03</span>' +
+            '<h3>Возвращаетесь или идёте дальше</h3>' +
+            '<p>Меньше трёх верных из четырёх — абзац открывается снова. Можно повторять до порога или сдаться. В конце главы — контрольный круг по всем абзацам, цветная карта попыток и график.</p>' +
+          '</article>' +
+        '</div>' +
+        '<aside class="rule-note">' +
+          '<span class="rule-badge">3 из 4</span>' +
+          '<p><strong>Порог прохождения абзаца — 75%.</strong> Правильные ответы не раскрываются. Итоговый контрольный круг проходит по всем девяти абзацам ещё раз — и добавляет новые точки на график.</p>' +
+        '</aside>' +
+      '</section>' +
+    '</section>';
+  };
+
+  K.views.read = function () {
+    const state = K.state;
+    const paragraph = K.paragraphs[state.paragraphIndex];
+    const ladder = DATA.KICKERS.map(function (kicker, index) {
+      return '<li class="ladder-item">' +
+        '<span class="ladder-rank">0' + (index + 1) + '</span>' +
+        '<div><span class="ladder-bars" aria-hidden="true">' + bars(kicker.bars, 5) + '</span>' +
+        '<strong>' + kicker.name + '</strong><small>' + kicker.note + '</small></div>' +
+      '</li>';
+    }).join('');
+
+    const track = K.paragraphs.map(function (_, index) {
+      const cls = index === state.paragraphIndex ? 'is-active' : index < state.paragraphIndex ? 'is-done' : '';
+      return '<i class="' + cls + '"></i>';
+    }).join('');
+
+    const blocks = paragraph.blocks.map(function (block) { return readBlockHTML(block.id); }).join('');
+
+    return '<section class="view reader-view">' +
+      '<div class="view-heading">' +
+        '<div>' +
+          '<p class="eyebrow">Чтение главы · Параграф ' + paragraph.num + ' из ' + K.paragraphs.length + '</p>' +
+          '<h1>' + K.esc(paragraph.title) + '</h1>' +
+          '<p class="lead">' + K.esc(paragraph.lead) + '</p>' +
+        '</div>' +
+        '<div class="para-track" role="img" aria-label="Параграф ' + paragraph.num + ' из ' + K.paragraphs.length + '">' + track + '</div>' +
+      '</div>' +
+      '<div class="reader-layout">' +
+        '<aside class="reader-rail" aria-label="Сложность текста">' +
+          '<div class="rail-card">' +
+            '<span class="rail-kicker">Сложность текста</span>' +
+            '<ol class="ladder-vertical">' + ladder + '</ol>' +
+            '<p class="rail-hint">От абзаца к абзацу текст становится сложнее. Внутри одного абзаца уровень всё время одинаковый.</p>' +
+          '</div>' +
+          '<div class="rail-meta"><span>3 абзаца</span><span>12 вопросов</span><span>порог 3 из 4</span></div>' +
+        '</aside>' +
+        '<article class="paper reading-paper">' +
+          '<div class="paper-topline"><span>Текст параграфа</span><span>' + paragraph.num + ' / ' + K.paragraphs.length + '</span></div>' +
+          blocks +
+          '<div class="paper-cta">' +
+            '<div class="paper-cta-copy"><strong>Текст прочитан?</strong><span>Дальше — 12 вопросов по трём абзацам. Отвечать можно, не возвращаясь к тексту.</span></div>' +
+            '<button class="btn btn-primary btn-lg" type="button" data-action="to-quiz">Перейти к вопросам ' + K.arrow + '</button>' +
+          '</div>' +
+        '</article>' +
+      '</div>' +
+    '</section>';
+  };
+
+  K.views.reread = function () {
+    const state = K.state;
+    const paragraph = K.paragraphs[state.paragraphIndex];
+    const nums = state.queue.map(function (id) { return K.byId[id].num; });
+    const heading = state.queue.length === 1
+      ? 'Перечитайте ' + K.listAbs(nums)
+      : 'Перечитайте ' + K.listAbs(nums);
+    const blocks = state.queue.map(readBlockHTML).join('');
+
+    return '<section class="view reader-view">' +
+      '<div class="view-heading">' +
+        '<div>' +
+          '<p class="eyebrow">' + (state.stage === 'final' ? 'Контрольный круг' : 'Повторная попытка') + ' · § ' + paragraph.num + '</p>' +
+          '<h1>' + heading + '</h1>' +
+          '<p class="lead">Порог 3 из 4 не пройден. Текст открыт ещё раз: прочитайте внимательно и ответьте на вопросы только по ' + (state.queue.length === 1 ? 'этому абзацу' : 'этим абзацам') + '.</p>' +
+        '</div>' +
+        '<div class="attempt-pill"><span>Порог</span><strong>3 из 4</strong><small>75%</small></div>' +
+      '</div>' +
+      '<article class="paper reread-paper">' +
+        '<div class="paper-topline"><span>Повторное чтение</span><span>§ ' + paragraph.num + ' · ' + K.esc(paragraph.title) + '</span></div>' +
+        blocks +
+        '<div class="paper-cta reread-cta">' +
+          '<button class="link-danger" type="button" data-action="ask-surrender">' + K.esc(K.surrenderAdvanceLabel()) + '</button>' +
+          '<button class="btn btn-primary btn-lg" type="button" data-action="reread-done">Я перечитал(а). К вопросам ' + K.arrow + '</button>' +
+        '</div>' +
+      '</article>' +
+      '<p class="soft-note">Правильные ответы по-прежнему не показываются. После отправки вы увидите только долю верных ответов по каждому абзацу.</p>' +
+    '</section>';
+  };
+
+  function questionHTML(question, attemptNo, draft) {
+    const level = question._level;
+    const order = K.optionOrder(question, attemptNo);
+    const letters = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
+    const options = order.map(function (originalIndex, displayIndex) {
+      const option = question.options[originalIndex];
+      const checked = draft[question.id] === originalIndex ? ' checked' : '';
+      const inputId = 'q_' + question.id + '_' + originalIndex;
+      return '<label class="option" for="' + inputId + '">' +
+        '<input id="' + inputId + '" type="radio" name="' + question.id + '" value="' + originalIndex + '" data-q="' + question.id + '"' + checked + '>' +
+        '<span class="opt-content"><span class="opt-key" aria-hidden="true">' + letters[displayIndex] + '</span><span class="opt-text">' + K.esc(option.text) + '</span></span>' +
+      '</label>';
+    }).join('');
+
+    return '<fieldset class="question" data-q="' + question.id + '" data-block="' + question._blockId + '">' +
+      '<legend class="question-legend">' +
+        '<span class="q-top">' +
+          '<span class="q-num">Вопрос ' + question._num + ' из ' + K.CFG.perBlock + '</span>' +
+          '<span class="q-level"><span class="level-bars" aria-hidden="true">' + bars(level.bars, 4) + '</span>' + level.name + '</span>' +
+        '</span>' +
+        '<span class="q-prompt">' + K.esc(question.prompt) + '</span>' +
+      '</legend>' +
+      '<div class="options">' + options + '</div>' +
+    '</fieldset>';
+  }
+
+  K.views.quiz = function () {
+    const state = K.state;
+    const paragraph = K.paragraphs[state.paragraphIndex];
+    const isRetry = !!(state.lastResult && state.lastResult.failed && state.lastResult.failed.length);
+    const stageLabel = state.stage === 'final' ? 'Контрольный круг' : 'Проверка после чтения';
+    const totalQuestions = state.queue.reduce(function (sum, id) { return sum + K.byId[id].block.questions.length; }, 0);
+
+    let lead;
+    if (isRetry) {
+      lead = 'Повторная попытка: вопросы только по непройденным абзацам. Внутри каждого блока сложность снова растёт от узнавания к анализу.';
+    } else if (state.stage === 'final') {
+      lead = 'Все три абзаца параграфа — ещё раз, без чтения перед ответами. Вопросы идут по абзацам и становятся сложнее.';
+    } else {
+      lead = 'Три абзаца, двенадцать вопросов. Сложность растёт от первого абзаца к третьему, а внутри каждого блока — от узнавания к анализу.';
+    }
+
+    const blocks = state.queue.map(function (blockId) {
+      const entry = K.byId[blockId];
+      const block = entry.block;
+      const attemptNo = K.nextAttemptNo(blockId);
+      const questions = block.questions.map(function (question) { return questionHTML(question, attemptNo, state.draft); }).join('');
+
+      return '<section class="quiz-block" data-block="' + block.id + '">' +
+        '<div class="quiz-block-head">' +
+          '<div><span class="block-tag">Абзац ' + entry.num + ' · ' + entry.kicker.name + '</span><h2>' + K.esc(block.title) + '</h2></div>' +
+          '<span class="attempt-tag">Попытка №' + attemptNo + '</span>' +
+        '</div>' +
+        '<p class="quiz-block-hint">4 вопроса · от узнавания к анализу · один верный вариант в каждом</p>' +
+        questions +
+      '</section>';
+    }).join('');
+
+    return '<section class="view quiz-view">' +
+      '<div class="quiz-head">' +
+        '<div>' +
+          '<p class="eyebrow">' + stageLabel + ' · § ' + paragraph.num + '</p>' +
+          '<h1>Вопросы к параграфу «' + K.esc(paragraph.title) + '»</h1>' +
+          '<p class="lead">' + lead + '</p>' +
+        '</div>' +
+        '<div class="quiz-counter" aria-live="polite"><strong id="answered-count">0</strong><span class="of">/ <span id="total-count">' + totalQuestions + '</span></span><small>отвечено</small></div>' +
+      '</div>' +
+      '<div class="quiz-note"><span class="quiz-note-mark" aria-hidden="true">i</span><p><strong>Без самопроверки.</strong> Правильные ответы не подсвечиваются. После отправки вы узнаете только, сколько верных ответов пришлось на каждый абзац.</p></div>' +
+      '<form id="quiz-form" novalidate>' +
+        blocks +
+        '<div class="quiz-submit-panel">' +
+          '<div class="submit-copy"><strong>Ответы отправятся на проверку</strong><span>Правильные ответы не показываются — только результат по абзацам.</span><p id="quiz-error" class="form-error" role="alert" hidden></p></div>' +
+          '<button class="btn btn-primary btn-lg" type="submit" id="submit-quiz">Проверить ответы ' + K.arrow + '</button>' +
+        '</div>' +
+      '</form>' +
+    '</section>';
+  };
+})();
+</script>
+  <script>(function () {
+  'use strict';
+  const K = window.SpektrApp;
+  const DATA = window.SPEKTR;
+
+  K.views.attemptResult = function () {
+    const state = K.state;
+    const result = state.lastResult;
+    if (!result) return K.views.read();
+
+    const paragraph = K.paragraphs[result.paragraphIndex];
+    const failedCount = result.failed.length;
+    const allPassed = failedCount === 0;
+    const failedIds = result.failed.slice();
+    const failedNums = failedIds.map(function (id) { return K.byId[id].num; });
+    const isRepeat = result.items.some(function (item) { return item.attempt > 1; });
+
+    let stageLabel;
+    if (state.stage === 'final') stageLabel = 'Контрольный круг';
+    else stageLabel = isRepeat ? 'Повторная проверка' : 'Проверка после чтения';
+
+    let title;
+    if (allPassed) {
+      title = result.items.length === 1 ? 'Абзац засчитан' : result.items.length === 2 ? 'Оба абзаца засчитаны' : 'Все три абзаца засчитаны';
+    } else if (failedCount === 1) title = 'Один абзац нужно повторить';
+    else if (failedCount === 2) title = 'Два абзаца нужно повторить';
+    else title = 'Три абзаца нужно повторить';
+
+    let lead;
+    if (allPassed) {
+      lead = state.stage === 'study' && state.paragraphIndex === K.paragraphs.length - 1
+        ? 'Порог 3 из 4 пройден. Вы прочитали все три параграфа — впереди контрольный круг по всей главе. Правильные ответы не показываются.'
+        : 'Порог 3 из 4 пройден. Правильные ответы не показываются — ниже только доля верных по каждому абзацу.';
+    } else {
+      lead = 'Порог — не меньше 3 верных из 4 (75%). Ниже видно, сколько верных ответов пришлось на каждый абзац. Какие именно ответы неверны, не показывается.';
+    }
+
+    const cards = result.items.map(function (item) {
+      const entry = K.byId[item.blockId];
+      const need = Math.max(0, K.CFG.passCorrect - item.correct);
+      const verdict = item.passed
+        ? 'Абзац засчитан: порог 3 из 4 пройден.'
+        : 'До порога не хватило ' + need + ' ' + K.plural(need, 'верного ответа', 'верных ответов', 'верных ответов') + '.';
+
+      return '<article class="score-card" style="--sc:' + K.scoreColor(item.pct) + '">' +
+        '<div class="score-card-top"><span>Абзац ' + entry.num + ' · ' + entry.kicker.name + '</span><span class="score-state">' + (item.passed ? 'Порог пройден' : 'Ниже порога') + '</span></div>' +
+        '<div class="score-big">' + item.correct + '<span>из ' + item.total + '</span></div>' +
+        '<div class="score-meta"><span>' + K.fmtPct(item.pct) + '% верных</span><span>Попытка №' + item.attempt + '</span></div>' +
+        '<div class="score-bar" aria-hidden="true"><i style="width:' + K.fmtPct(item.pct) + '%"></i></div>' +
+        '<p class="score-verdict">' + verdict + '</p>' +
+      '</article>';
+    }).join('');
+
+    let actions;
+    let note;
+    if (!allPassed) {
+      const retryLabel = 'Перечитать ' + K.listAbs(failedNums) + ' и повторить';
+      actions = '<button class="btn btn-primary btn-lg" type="button" data-action="retry-failed">' + retryLabel + ' ' + K.arrow + '</button>' +
+        '<button class="btn btn-danger-soft" type="button" data-action="ask-surrender">' + K.esc(K.surrenderAdvanceLabel()) + '</button>';
+
+      if (failedCount < result.items.length) {
+        const passedNums = result.items.filter(function (item) { return item.passed; }).map(function (item) { return K.byId[item.blockId].num; });
+        note = K.capitalize(K.listAbs(passedNums)) + ' уже засчитан' + (passedNums.length > 1 ? 'ы' : '') + ': назад вернутся только абзацы ниже порога.';
+        if (state.stage === 'study') note += ' В контрольном круге в конце главы все абзацы встретятся снова.';
+      } else {
+        note = state.stage === 'study'
+          ? 'Можно повторять сколько угодно раз или сдаться и перейти дальше: в контрольном круге в конце главы эти абзацы встретятся снова.'
+          : 'Можно повторять сколько угодно раз или сдаться и завершить этот этап: непройденные абзацы останутся ниже порога.';
+      }
+    } else {
+      actions = '<button class="btn btn-primary btn-lg" type="button" data-action="advance">' + K.esc(K.nextPrimaryLabel()) + ' ' + K.arrow + '</button>';
+      if (state.stage === 'study') {
+        note = state.paragraphIndex < K.paragraphs.length - 1
+          ? 'Все абзацы этого параграфа засчитаны. Они всё равно войдут в контрольный круг в конце главы.'
+          : 'Все параграфы прочитаны и проверены. Контрольный круг заново пройдёт по всем девяти абзацам.';
+      } else {
+        note = state.paragraphIndex < K.paragraphs.length - 1
+          ? 'Контрольный круг по параграфу завершён. Дальше — следующий параграф, без чтения перед ответами.'
+          : 'Это последний параграф контрольного круга. Дальше откроется карта главы, график и итоговые показатели.';
+      }
+    }
+
+    return '<section class="view result-view">' +
+      '<div class="view-heading">' +
+        '<div>' +
+          '<p class="eyebrow">' + stageLabel + ' · § ' + paragraph.num + ' · ' + K.esc(paragraph.title) + '</p>' +
+          '<h1>' + title + '</h1>' +
+          '<p class="lead">' + lead + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="score-grid" data-count="' + result.items.length + '">' + cards + '</div>' +
+      '<div class="result-note"><span><strong>Правильные ответы не показываются.</strong> Видно только долю верных по каждому абзацу — этого достаточно, чтобы понять, что перечитать.</span></div>' +
+      '<div class="result-actions">' + actions + '</div>' +
+      '<p class="soft-note">' + note + '</p>' +
+    '</section>';
+  };
+
+  K.views.finalIntro = function () {
+    const blocksTotal = K.blocks.length;
+    const questionTotal = K.allQuestionCount();
+    const state = K.state;
+
+    const board = K.paragraphs.map(function (paragraph) {
+      const items = paragraph.blocks.map(function (block) {
+        const entry = K.byId[block.id];
+        const last = K.lastAttempt(block.id);
+        const color = last ? K.scoreColor(last.pct) : '#c9c2b6';
+        const score = last ? last.correct + ' / ' + last.total : '—';
+        return '<div class="board-item"><i class="board-dot" style="--c:' + color + '"></i><strong>Абзац ' + entry.num + '</strong><span>попытка №' + (last ? last.attempt : 1) + '</span><span class="board-score">' + score + '</span></div>';
+      }).join('');
+      return '<div class="board-group"><h3><span>§ ' + paragraph.num + '</span>' + K.esc(paragraph.title) + '</h3>' + items + '</div>';
+    }).join('');
+
+    return '<section class="view final-intro-view">' +
+      '<div class="final-hero">' +
+        '<div>' +
+          '<p class="eyebrow">Этап 02 · Контрольный круг</p>' +
+          '<h1>Глава прочитана.<br>Проверим её целиком.</h1>' +
+          '<p class="lead">Вы прошли все три параграфа. Теперь те же абзацы и вопросы ждут ещё раз — подряд, без чтения перед первым ответом. Правила те же: порог 3 из 4, ответы не показываются, непройденный абзац открывается снова.</p>' +
+          '<button class="btn btn-primary btn-lg" type="button" data-action="start-final">Начать контрольный круг ' + K.arrow + '</button>' +
+        '</div>' +
+        '<aside class="final-board" aria-label="Результаты первого прохождения по абзацам">' +
+          '<div class="board-head"><span>Перед контрольным кругом</span><span>' + blocksTotal + ' абзацев</span></div>' +
+          board +
+        '</aside>' +
+      '</div>' +
+      '<div class="final-rules">' +
+        '<div class="final-rule"><strong>' + questionTotal + '</strong><span>вопросов за полный круг</span></div>' +
+        '<div class="final-rule"><strong>12</strong><span>вопросов в каждом параграфе</span></div>' +
+        '<div class="final-rule"><strong>3 из 4</strong><span>порог для каждого абзаца</span></div>' +
+        '<div class="final-rule"><strong>Без подсказок</strong><span>правильные ответы не показываются</span></div>' +
+      '</div>' +
+      '<p class="final-footnote">На карточках справа — ваш последний результат по каждому абзацу после первого прохождения. Контрольный круг добавит следующую попытку для всех девяти абзацев: именно её цвет вы увидите на итоговой карте главы.</p>' +
+    '</section>';
+  };
+})();
+</script>
+  <script>(function () {
+  'use strict';
+  const K = window.SpektrApp;
+  const CFG = K.CFG;
+
+  function paragraphIds(paragraph) {
+    return paragraph.blocks.map(function (block) { return block.id; });
+  }
+
+  K.surrenderAdvanceLabel = function () {
+    const state = K.state;
+    const last = state.paragraphIndex >= K.paragraphs.length - 1;
+    if (!last) return 'Сдаться и перейти к § ' + K.paragraphs[state.paragraphIndex + 1].num;
+    if (state.stage === 'study') return 'Сдаться и перейти к контрольному кругу';
+    return 'Сдаться и завершить главу';
+  };
+
+  K.nextPrimaryLabel = function () {
+    const state = K.state;
+    const last = state.paragraphIndex >= K.paragraphs.length - 1;
+    if (state.stage === 'study') {
+      if (!last) return 'К параграфу ' + K.paragraphs[state.paragraphIndex + 1].num;
+      return 'К контрольному кругу';
+    }
+    if (!last) return 'К параграфу ' + K.paragraphs[state.paragraphIndex + 1].num + ' контрольного круга';
+    return 'Открыть карту главы';
+  };
+
+  K.getSurrenderInfo = function () {
+    const state = K.state;
+    const last = state.paragraphIndex >= K.paragraphs.length - 1;
+    const nextParagraph = K.paragraphs[state.paragraphIndex + 1];
+    const where = state.stage === 'final' ? ' в рамках контрольного круга' : '';
+
+    if (!last) {
+      return {
+        title: 'Перейти к параграфу ' + nextParagraph.num + '?',
+        body: 'Непройденные абзацы останутся без зачёта. Вы перейдёте к § ' + nextParagraph.num + ' «' + nextParagraph.title + '»' + where + '.' +
+          (state.stage === 'study' ? ' В конце главы эти абзацы всё равно войдут в контрольный круг.' : ''),
+        confirmLabel: 'Сдаться и перейти'
+      };
+    }
+    if (state.stage === 'study') {
+      return {
+        title: 'Перейти к контрольному кругу?',
+        body: 'Непройденные абзацы останутся без зачёта. Сейчас начнётся контрольный круг по всей главе — там эти абзацы встретятся снова.',
+        confirmLabel: 'Сдаться и перейти'
+      };
+    }
+    return {
+      title: 'Завершить главу?',
+      body: 'Непройденные абзацы останутся ниже порога. После завершения откроется карта попыток, график и итоговые показатели.',
+      confirmLabel: 'Сдаться и завершить'
+    };
+  };
+
+  K.startNewChapter = function () {
+    K.state = K.freshState();
+    K.state.screen = 'read';
+    K.state.stage = 'study';
+    K.state.paragraphIndex = 0;
+    K.state.startedAt = new Date().toISOString();
+    K.renderApp(true);
+  };
+
+  K.resetAll = function () {
+    K.state = K.freshState();
+    K.clearSavedState();
+    K.renderApp(true);
+    K.toast('Начали главу заново');
+  };
+
+  K.toQuizFromRead = function () {
+    const state = K.state;
+    const paragraph = K.paragraphs[state.paragraphIndex];
+    state.queue = paragraphIds(paragraph);
+    state.draft = {};
+    state.lastResult = null;
+    state.screen = 'quiz';
+    K.renderApp(true);
+  };
+
+  K.rereadDone = function () {
+    K.state.draft = {};
+    K.state.screen = 'quiz';
+    K.renderApp(true);
+  };
+
+  K.retryFailed = function () {
+    const state = K.state;
+    const failed = state.lastResult ? state.lastResult.failed.slice() : [];
+    if (!failed.length) return;
+    state.queue = failed;
+    state.draft = {};
+    state.screen = 'reread';
+    K.renderApp(true);
+  };
+
+  K.startFinalRound = function () {
+    const state = K.state;
+    state.stage = 'final';
+    state.paragraphIndex = 0;
+    state.queue = paragraphIds(K.paragraphs[0]);
+    state.draft = {};
+    state.lastResult = null;
+    state.screen = 'quiz';
+    K.renderApp(true);
+  };
+
+  K.advanceAfterParagraph = function () {
+    const state = K.state;
+    const last = state.paragraphIndex >= K.paragraphs.length - 1;
+
+    if (state.stage === 'study') {
+      if (!last) {
+        state.paragraphIndex += 1;
+        state.screen = 'read';
+      } else {
+        state.stage = 'final';
+        state.paragraphIndex = 0;
+        state.screen = 'finalIntro';
+      }
+      state.queue = [];
+      state.draft = {};
+      state.lastResult = null;
+      K.renderApp(true);
+      return;
+    }
+
+    if (!last) {
+      state.paragraphIndex += 1;
+      state.queue = paragraphIds(K.paragraphs[state.paragraphIndex]);
+      state.draft = {};
+      state.lastResult = null;
+      state.screen = 'quiz';
+      K.renderApp(true);
+      return;
+    }
+
+    state.screen = 'finish';
+    state.finishedAt = new Date().toISOString();
+    state.queue = [];
+    state.draft = {};
+    state.lastResult = null;
+    state.selectedAttempt = 1;
+    K.renderApp(true);
+  };
+
+  /* ---------- Quiz progress and validation ---------- */
+  K.missingQuestions = function () {
+    const state = K.state;
+    const missing = [];
+    state.queue.forEach(function (blockId) {
+      K.byId[blockId].block.questions.forEach(function (question) {
+        if (state.draft[question.id] === undefined) missing.push(question);
+      });
+    });
+    return missing;
+  };
+
+  K.updateQuizProgress = function () {
+    const state = K.state;
+    let total = 0;
+    let unanswered = 0;
+    state.queue.forEach(function (blockId) {
+      K.byId[blockId].block.questions.forEach(function (question) {
+        total += 1;
+        if (state.draft[question.id] === undefined) unanswered += 1;
+      });
+    });
+    const answered = total - unanswered;
+    const countEl = document.getElementById('answered-count');
+    const totalEl = document.getElementById('total-count');
+    if (countEl) countEl.textContent = String(answered);
+    if (totalEl) totalEl.textContent = String(total);
+  };
+
+  K.showQuizError = function (missing, shouldScroll) {
+    missing.forEach(function (question) {
+      const fieldset = document.querySelector('fieldset.question[data-q="' + question.id + '"]');
+      if (fieldset) fieldset.classList.add('is-unanswered');
+    });
+    const errorNode = document.getElementById('quiz-error');
+    if (errorNode) {
+      const first = missing[0];
+      const firstEntry = K.byId[first._blockId];
+      errorNode.hidden = false;
+      errorNode.textContent = 'Ответьте на все вопросы: осталось ' + missing.length + '. Первый пропуск — вопрос ' + first._num + ' абзаца ' + firstEntry.num + '.';
+    }
+    if (shouldScroll && missing.length) {
+      const firstFieldset = document.querySelector('fieldset.question[data-q="' + missing[0].id + '"]');
+      if (firstFieldset) {
+        firstFieldset.scrollIntoView({ behavior: K.reducedMotion() ? 'auto' : 'smooth', block: 'center' });
+        const radio = firstFieldset.querySelector('input[type="radio"]');
+        if (radio) radio.focus({ preventScroll: true });
+      }
+    }
+  };
+
+  K.handleRadioChange = function (input) {
+    const questionId = input.getAttribute('data-q');
+    K.state.draft[questionId] = Number(input.value);
+    K.saveState();
+    K.updateQuizProgress();
+
+    const fieldset = input.closest('fieldset.question');
+    if (fieldset) fieldset.classList.remove('is-unanswered');
+
+    const errorNode = document.getElementById('quiz-error');
+    const missing = K.missingQuestions();
+    if (errorNode && !errorNode.hidden) {
+      if (!missing.length) errorNode.hidden = true;
+      else K.showQuizError(missing, false);
+    }
+  };
+
+  K.submitQuiz = function () {
+    const state = K.state;
+    if (state.screen !== 'quiz' || !state.queue.length) return;
+    const missing = K.missingQuestions();
+    if (missing.length) {
+      K.showQuizError(missing, true);
+      return;
+    }
+
+    const items = state.queue.map(function (blockId) {
+      const block = K.byId[blockId].block;
+      let correct = 0;
+      block.questions.forEach(function (question) {
+        const selected = Number(state.draft[question.id]);
+        if (question.options[selected] && question.options[selected].correct) correct += 1;
+      });
+      const record = K.recordAttempt(blockId, correct, block.questions.length, state.stage);
+      return {
+        blockId: blockId,
+        correct: correct,
+        total: block.questions.length,
+        pct: record.pct,
+        attempt: record.attempt,
+        passed: correct >= CFG.passCorrect
+      };
+    });
+
+    state.lastResult = {
+      stage: state.stage,
+      paragraphIndex: state.paragraphIndex,
+      items: items,
+      failed: items.filter(function (item) { return !item.passed; }).map(function (item) { return item.blockId; })
+    };
+    state.queue = [];
+    state.draft = {};
+    state.screen = 'attemptResult';
+    K.renderApp(true);
+  };
+
+  K.selectAttempt = function (attempt) {
+    const stats = K.computeStats();
+    const next = Math.max(1, Math.min(stats.maxAttempts, Number(attempt) || 1));
+    K.state.selectedAttempt = next;
+    K.renderApp(false);
+    const tab = document.querySelector('[data-action="select-attempt"][data-attempt="' + next + '"]');
+    if (tab) tab.focus({ preventScroll: true });
+  };
+})();
+</script>
+  <script>(function () {
+  'use strict';
+  const K = window.SpektrApp;
+  const DATA = window.SPEKTR;
+
+  let chartObserver = null;
+  let chartResizeHandler = null;
+  let chartResizeTimer = null;
+  let chartPoints = [];
+
+  function attemptAverage(stats, attemptNo) {
+    const values = [];
+    stats.perBlock.forEach(function (item) {
+      const found = item.history.find(function (entry) { return entry.attempt === attemptNo; });
+      if (found) values.push(found.pct);
+    });
+    if (!values.length) return { avg: null, count: 0 };
+    return {
+      avg: values.reduce(function (sum, value) { return sum + value; }, 0) / values.length,
+      count: values.length
+    };
+  }
+
+  function heatmapHTML(stats, selected) {
+    const paragraphs = K.paragraphs.map(function (paragraph) {
+      const blocks = paragraph.blocks.map(function (block) {
+        const entry = K.byId[block.id];
+        const history = K.historyOf(block.id);
+        const current = K.attemptOf(block.id, selected);
+        const style = current
+          ? ' style="--sc:' + K.scoreColor(current.pct) + ';--tint:' + K.tintColor(current.pct) + '"'
+          : '';
+        const pips = history.map(function (item) {
+          return '<i class="history-pip' + (item.attempt === selected ? ' is-current' : '') + '" style="--c:' + K.scoreColor(item.pct) + '" title="Попытка ' + item.attempt + ': ' + item.correct + ' из ' + item.total + '"></i>';
+        }).join('');
+        const historyLabel = 'Все попытки: ' + history.map(function (item) { return item.correct + ' из ' + item.total; }).join(', ');
+        const scoreText = current
+          ? current.correct + ' из ' + current.total + ' верных · ' + K.fmtPct(current.pct) + '%'
+          : 'В этой попытке абзац не отвечался';
+
+        return '<article class="heat-block' + (current ? '' : ' is-missing') + '" data-block="' + block.id + '"' + style + '>' +
+          '<div class="heat-block-head">' +
+            '<span class="heat-label">Абзац ' + entry.num + ' · ' + entry.kicker.name + '</span>' +
+            '<span class="heat-history" role="img" aria-label="' + K.esc(historyLabel) + '">' + pips + '</span>' +
+          '</div>' +
+          '<p>' + K.esc(block.text) + '</p>' +
+          '<div class="heat-block-foot"><span class="heat-score">' + scoreText + '</span><span>Попытка ' + selected + '</span></div>' +
+        '</article>';
+      }).join('');
+
+      return '<div class="heat-paragraph">' +
+        '<div class="heat-par-head"><span class="heat-par-num">§ ' + paragraph.num + '</span><h3>' + K.esc(paragraph.title) + '</h3></div>' +
+        '<div class="heat-grid">' + blocks + '</div>' +
+      '</div>';
+    }).join('');
+
+    return paragraphs;
+  }
+
+  function blockSummaryHTML(stats) {
+    const groups = K.paragraphs.map(function (paragraph) {
+      const rows = paragraph.blocks.map(function (block) {
+        const entry = K.byId[block.id];
+        const item = stats.perBlock.find(function (record) { return record.entry.block.id === block.id; });
+        const history = item ? item.history : [];
+        const last = item ? item.last : null;
+        const sequence = history.length
+          ? history.map(function (entryAttempt) {
+              return '<span class="seq-pill" style="--c:' + K.scoreColor(entryAttempt.pct) + ';--tint:' + K.tintColor(entryAttempt.pct, 0.2) + '"><i></i>' + entryAttempt.correct + '/' + entryAttempt.total + '</span>';
+            }).join('<span class="seq-arrow" aria-hidden="true">→</span>')
+          : '<span class="soft-note">Нет попыток</span>';
+        const lastPercent = last ? K.fmtPct(last.pct) : 0;
+        const passed = !!last && last.correct >= K.CFG.passCorrect;
+
+        return '<div class="summary-row">' +
+          '<div class="summary-main">' +
+            '<span class="summary-name">Абзац ' + entry.num + ' · ' + entry.kicker.name + '</span>' +
+            '<div class="summary-seq" aria-label="Попытки по порядку">' + sequence + '</div>' +
+          '</div>' +
+          '<div class="summary-last"><strong>' + (last ? lastPercent + '%' : '—') + '</strong><span>' + (last ? (passed ? 'порог пройден' : 'ниже порога') : 'нет данных') + '</span></div>' +
+        '</div>';
+      }).join('');
+      return '<div class="summary-group"><h3><span>§ ' + paragraph.num + '</span>' + K.esc(paragraph.title) + '</h3>' + rows + '</div>';
+    }).join('');
+    return groups;
+  }
+
+  K.views.finish = function () {
+    const stats = K.computeStats();
+    const selected = Math.max(1, Math.min(stats.maxAttempts, Number(K.state.selectedAttempt) || 1));
+    const selectedAvg = attemptAverage(stats, selected);
+    const selectedAvgText = selectedAvg.avg === null ? '—' : K.fmtPct(selectedAvg.avg) + '%';
+    const missingInAttempt = K.blocks.length - selectedAvg.count;
+    const selectedSummary = 'Попытка <strong>' + selected + '</strong>: средний результат — <strong>' + selectedAvgText + '</strong>. ' +
+      (missingInAttempt > 0
+        ? 'В этой итерации есть результат у <strong>' + selectedAvg.count + ' из ' + K.blocks.length + '</strong> абзацев; у остальных ячейка заштрихована.'
+        : 'В этой итерации участвуют все <strong>' + K.blocks.length + '</strong> абзацев.');
+
+    const tabs = [];
+    for (let k = 1; k <= stats.maxAttempts; k += 1) {
+      const average = attemptAverage(stats, k);
+      tabs.push('<button class="attempt-tab" type="button" data-action="select-attempt" data-attempt="' + k + '" aria-pressed="' + (k === selected ? 'true' : 'false') + '">Попытка ' + k + ' <small>' + (average.avg === null ? '—' : K.fmtPct(average.avg) + '%') + '</small></button>');
+    }
+
+    const tableRows = stats.attempts.map(function (item) {
+      return '<tr>' +
+        '<td>§ ' + item.paragraphNum + ', абзац ' + item.blockNum + '</td>' +
+        '<td>' + (item.stage === 'final' ? 'Контрольный круг' : 'Глава') + '</td>' +
+        '<td class="num">' + item.attempt + '</td>' +
+        '<td class="num">' + item.correct + ' из ' + item.total + '</td>' +
+        '<td class="num"><span class="cell-dot" style="--c:' + K.scoreColor(item.pct) + '"></span>' + K.fmtPct(item.pct) + '%</td>' +
+      '</tr>';
+    }).join('');
+
+    const rText = K.fmtR(stats.r);
+    const rNote = K.corrInterpretation(stats.r);
+
+    return '<section class="view finish-view">' +
+      '<header class="finish-hero">' +
+        '<p class="eyebrow">Этап 03 · Результат</p>' +
+        '<h1>Глава пройдена.<br>Видно, как вы учились.</h1>' +
+        '<p class="lead">Каждый абзац прошёл несколько попыток — и каждая оставила свой цвет. Переключайте итерации на карте, сравнивайте результаты и смотрите, как менялась успеваемость с ростом числа попыток.</p>' +
+      '</header>' +
+
+      '<section class="kpi-row" aria-label="Ключевые показатели">' +
+        '<article class="kpi-card"><p class="kpi-label">Средний итог</p><p class="kpi-value">' + K.fmtPct(stats.avgLast) + '%</p><p class="kpi-note">средний балл последних попыток всех девяти абзацев</p></article>' +
+        '<article class="kpi-card"><p class="kpi-label">У порога</p><p class="kpi-value">' + stats.atThreshold + ' / ' + K.blocks.length + '</p><p class="kpi-note">абзацев с последним результатом не ниже 75%</p></article>' +
+        '<article class="kpi-card"><p class="kpi-label">Рост результата</p><p class="kpi-value">' + K.fmtSigned(stats.growth * 100) + ' п.п.</p><p class="kpi-note">разница среднего балла между первой и последней попыткой</p></article>' +
+        '<article class="kpi-card"><p class="kpi-label">Дополнительные попытки</p><p class="kpi-value">' + stats.extraAttempts + '</p><p class="kpi-note">всего ' + stats.totalAttempts + ' ' + K.attemptWord(stats.totalAttempts) + ': 18 обязательных и ' + stats.extraAttempts + ' сверх них</p></article>' +
+      '</section>' +
+
+      '<section class="panel heatmap-panel" aria-labelledby="heat-title">' +
+        '<div class="panel-head">' +
+          '<div><p class="panel-kicker">Карта текста</p><h2 id="heat-title">Одна глава — все попытки</h2><p class="panel-desc">Фон каждого абзаца показывает результат выбранной попытки. Переключайте итерации и смотрите, как красный сменяется фиолетовым.</p></div>' +
+          '<div class="legend" aria-label="Шкала от красного к фиолетовому: 0, 25, 50, 75 и 100 процентов">' +
+            '<div class="legend-bar" aria-hidden="true"></div>' +
+            '<div class="legend-labels" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>' +
+            '<p class="legend-caption"><b>Красный</b> — все ответы неверные, <b>фиолетовый</b> — все верные.</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="attempt-switcher">' +
+          '<span>Показать фон для попытки:</span>' +
+          '<div class="attempt-tabs" role="group" aria-label="Выбор итерации">' + tabs.join('') + '</div>' +
+        '</div>' +
+        '<p class="attempt-summary">' + selectedSummary + '</p>' +
+        '<div class="heatmap-text">' + heatmapHTML(stats, selected) + '</div>' +
+        '<p class="heat-footnote">Цветные штрихи справа от названия абзаца — все его попытки по порядку; выбранная итерация обведена. Диагональная штриховка означает, что в этой итерации абзац не отвечался: он либо уже прошёл порог раньше, либо его следующая попытка имеет другой номер.</p>' +
+      '</section>' +
+
+      '<section class="panel chart-panel" aria-labelledby="chart-title">' +
+        '<div class="chart-head">' +
+          '<div><p class="panel-kicker">Динамика</p><h2 id="chart-title">Успеваемость против количества попыток</h2><p class="panel-desc">По горизонтали — номер попытки абзаца, по вертикали — доля верных ответов. Тонкие линии — девять абзацев, толстая — средний балл по абзацам, у которых есть эта попытка.</p></div>' +
+          '<div class="corr-box"><span class="corr-label">Корреляция Пирсона</span><strong class="corr-value">' + rText + '</strong><span class="corr-text">' + K.esc(rNote) + '</span></div>' +
+        '</div>' +
+        '<div class="chart-legend" aria-hidden="true"><span><i class="lg-line"></i>Средний балл</span><span><i class="lg-line is-thin"></i>Отдельные абзацы</span><span><i class="lg-line is-dash"></i>Порог 75%</span></div>' +
+        '<div class="chart-wrap" id="chart-wrap"><div class="chart-tooltip" id="chart-tooltip" hidden></div><div id="chart"></div></div>' +
+        '<p class="chart-caption">Коэффициент корреляции Пирсона связывает номер попытки и долю верных ответов по всем попыткам всех абзацев. Он показывает только тесноту и направление связи в ваших данных и не доказывает, что попытки сами по себе стали причиной результата.</p>' +
+        '<details class="data-details"><summary>Показать таблицу всех попыток</summary><div class="table-scroll"><table class="data-table"><caption class="visually-hidden">Все попытки по абзацам</caption><thead><tr><th scope="col">Абзац</th><th scope="col">Этап</th><th scope="col">Попытка</th><th scope="col">Верных</th><th scope="col">Доля</th></tr></thead><tbody>' + tableRows + '</tbody></table></div></details>' +
+      '</section>' +
+
+      '<section class="panel summary-panel" aria-labelledby="summary-title">' +
+        '<div class="panel-head"><div><p class="panel-kicker">По абзацам</p><h2 id="summary-title">Что получилось в каждой попытке</h2><p class="panel-desc">Цепочка меток показывает результаты попыток слева направо. Последняя метка определяет итог абзаца.</p></div></div>' +
+        '<div class="summary-list">' + blockSummaryHTML(stats) + '</div>' +
+      '</section>' +
+
+      '<div class="finish-actions">' +
+        '<button class="btn btn-primary" type="button" data-action="download-report">Скачать отчёт (JSON)</button>' +
+        '<button class="btn btn-secondary" type="button" data-action="ask-reset">Пройти главу заново</button>' +
+      '</div>' +
+    '</section>';
+  };
+
+  /* ---------- Chart ---------- */
+  function hideTooltip() {
+    const tooltip = document.getElementById('chart-tooltip');
+    if (tooltip) {
+      tooltip.hidden = true;
+      tooltip.classList.remove('is-below');
+    }
+  }
+
+  function drawChart() {
+    const wrap = document.getElementById('chart-wrap');
+    const chart = document.getElementById('chart');
+    const tooltip = document.getElementById('chart-tooltip');
+    if (!wrap || !chart) return;
+
+    const stats = K.computeStats();
+    const maxAttempts = stats.maxAttempts;
+    const width = Math.max(280, Math.round(wrap.clientWidth || 720));
+    const narrow = width < 580;
+    const height = narrow ? 332 : 376;
+    const margin = narrow
+      ? { top: 24, right: 16, bottom: 54, left: 42 }
+      : { top: 25, right: 24, bottom: 58, left: 55 };
+    const innerWidth = width - margin.left - margin.right;
+    const innerHeight = height - margin.top - margin.bottom;
+
+    function xOf(attempt) {
+      if (maxAttempts <= 1) return margin.left + innerWidth / 2;
+      return margin.left + ((attempt - 1) / (maxAttempts - 1)) * innerWidth;
+    }
+    function yOf(pct) {
+      return margin.top + (1 - pct) * innerHeight;
+    }
+
+    const parts = [];
+    const gridLevels = [0, 0.25, 0.5, 0.75, 1];
+
+    gridLevels.forEach(function (level) {
+      const y = yOf(level);
+      parts.push('<line x1="' + margin.left + '" y1="' + y + '" x2="' + (width - margin.right) + '" y2="' + y + '" stroke="#e1dbd0" stroke-width="1"/>');
+      parts.push('<text x="' + (margin.left - 9) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#676275">' + Math.round(level * 100) + '%</text>');
+    });
+
+    const thresholdY = yOf(0.75);
+    parts.push('<line x1="' + margin.left + '" y1="' + thresholdY + '" x2="' + (width - margin.right) + '" y2="' + thresholdY + '" stroke="#c93630" stroke-width="1.5" stroke-dasharray="5 5" opacity=".8"/>');
+    parts.push('<text x="' + (width - margin.right) + '" y="' + (thresholdY - 7) + '" text-anchor="end" font-size="10.5" font-weight="600" fill="#a52a24">порог 75%</text>');
+
+    const tickStep = maxAttempts <= 10 ? 1 : Math.ceil(maxAttempts / 9);
+    for (let k = 1; k <= maxAttempts; k += 1) {
+      if (k !== 1 && k !== maxAttempts && k % tickStep !== 0) continue;
+      const x = xOf(k);
+      parts.push('<line x1="' + x + '" y1="' + (height - margin.bottom) + '" x2="' + x + '" y2="' + (height - margin.bottom + 5) + '" stroke="#b9b0a2" stroke-width="1"/>');
+      parts.push('<text x="' + x + '" y="' + (height - margin.bottom + 21) + '" text-anchor="middle" font-size="11.5" fill="#676275">' + k + '</text>');
+    }
+    parts.push('<text x="' + (margin.left + innerWidth / 2) + '" y="' + (height - 9) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#676275">Номер попытки</text>');
+    parts.push('<text x="13" y="' + (margin.top + innerHeight / 2) + '" text-anchor="middle" font-size="11" fill="#676275" transform="rotate(-90 13 ' + (margin.top + innerHeight / 2) + ')">Доля верных, %</text>');
+
+    // Individual blocks: thin lines and small points.
+    stats.perBlock.forEach(function (item) {
+      const history = item.history;
+      if (!history.length) return;
+      if (history.length > 1) {
+        const d = history.map(function (entry, index) {
+          return (index === 0 ? 'M' : 'L') + xOf(entry.attempt).toFixed(1) + ' ' + yOf(entry.pct).toFixed(1);
+        }).join(' ');
+        parts.push('<path d="' + d + '" fill="none" stroke="#bdb4a5" stroke-width="1.4" opacity=".82" stroke-linejoin="round" stroke-linecap="round"/>');
+      }
+      history.forEach(function (entry) {
+        const label = '§ ' + item.entry.paragraph.num + ', абзац ' + item.entry.num + ' · попытка ' + entry.attempt + ': ' + entry.correct + ' из ' + entry.total + ' (' + K.fmtPct(entry.pct) + '%)';
+        parts.push('<circle cx="' + xOf(entry.attempt).toFixed(1) + '" cy="' + yOf(entry.pct).toFixed(1) + '" r="3.7" fill="' + K.scoreColor(entry.pct) + '" stroke="#fcfaf5" stroke-width="1.5"><title>' + K.esc(label) + '</title></circle>');
+      });
+    });
+
+    // Average line by attempt number.
+    chartPoints = [];
+    for (let k = 1; k <= maxAttempts; k += 1) {
+      const average = attemptAverage(stats, k);
+      if (average.avg === null) continue;
+      chartPoints.push({
+        k: k,
+        avg: average.avg,
+        n: average.count,
+        x: xOf(k),
+        y: yOf(average.avg)
+      });
+    }
+
+    if (chartPoints.length > 1) {
+      const avgPath = chartPoints.map(function (point, index) {
+        return (index === 0 ? 'M' : 'L') + point.x.toFixed(1) + ' ' + point.y.toFixed(1);
+      }).join(' ');
+      parts.push('<path d="' + avgPath + '" fill="none" stroke="#1b1a27" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>');
+    }
+
+    chartPoints.forEach(function (point) {
+      const color = K.scoreColor(point.avg);
+      const label = 'Попытка ' + point.k + ': средний балл ' + K.fmtPct(point.avg) + '%, ' + K.absWord(point.n) + ': ' + point.n + '.';
+      parts.push('<g class="avg-point" tabindex="0" role="img" aria-label="' + K.esc(label) + '" data-k="' + point.k + '" transform="translate(' + point.x.toFixed(1) + ' ' + point.y.toFixed(1) + ')">' +
+        '<circle class="avg-halo" r="14" fill="' + color + '" opacity=".16"/>' +
+        '<circle class="avg-hit" r="18"/>' +
+        '<circle class="avg-dot" r="6.6" fill="' + color + '" stroke="#fcfaf5" stroke-width="2.4"/>' +
+      '</g>');
+    });
+
+    chart.innerHTML = '<svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="График: доля верных ответов по номеру попытки. Точки средней линии можно посмотреть с клавиатуры.">' + parts.join('') + '</svg>';
+    if (tooltip) {
+      tooltip.hidden = true;
+      tooltip.classList.remove('is-below');
+    }
+
+    function showTooltip(point) {
+      if (!tooltip) return;
+      tooltip.innerHTML = '<strong>Попытка ' + point.k + '</strong>' +
+        '<span class="tt-main">Средний балл: ' + K.fmtPct(point.avg) + '%</span>' +
+        '<span>Абзацев в попытке: ' + point.n + ' из ' + K.blocks.length + '</span>';
+      tooltip.style.left = Math.max(96, Math.min(width - 96, point.x)) + 'px';
+      tooltip.style.top = point.y + 'px';
+      tooltip.classList.toggle('is-below', point.y < 92);
+      tooltip.hidden = false;
+    }
+
+    chart.querySelectorAll('.avg-point').forEach(function (node) {
+      const k = Number(node.getAttribute('data-k'));
+      const point = chartPoints.find(function (item) { return item.k === k; });
+      if (!point) return;
+      node.addEventListener('pointerenter', function () { showTooltip(point); });
+      node.addEventListener('pointerleave', hideTooltip);
+      node.addEventListener('focus', function () { showTooltip(point); });
+      node.addEventListener('blur', hideTooltip);
+      node.addEventListener('click', function () { showTooltip(point); });
+    });
+  }
+
+  K.cleanupChart = function () {
+    if (chartObserver) {
+      chartObserver.disconnect();
+      chartObserver = null;
+    }
+    if (chartResizeHandler) {
+      window.removeEventListener('resize', chartResizeHandler);
+      chartResizeHandler = null;
+    }
+    if (chartResizeTimer) {
+      window.clearTimeout(chartResizeTimer);
+      chartResizeTimer = null;
+    }
+  };
+
+  K.afterFinishRender = function () {
+    const wrap = document.getElementById('chart-wrap');
+    if (!wrap) return;
+    drawChart();
+
+    if ('ResizeObserver' in window) {
+      let lastWidth = wrap.clientWidth;
+      chartObserver = new ResizeObserver(function () {
+        const nextWidth = wrap.clientWidth;
+        if (Math.abs(nextWidth - lastWidth) < 4) return;
+        lastWidth = nextWidth;
+        window.clearTimeout(chartResizeTimer);
+        chartResizeTimer = window.setTimeout(drawChart, 70);
+      });
+      chartObserver.observe(wrap);
+    } else {
+      let lastWidth = wrap.clientWidth;
+      chartResizeHandler = function () {
+        const nextWidth = wrap.clientWidth;
+        if (Math.abs(nextWidth - lastWidth) < 4) return;
+        lastWidth = nextWidth;
+        window.clearTimeout(chartResizeTimer);
+        chartResizeTimer = window.setTimeout(drawChart, 70);
+      };
+      window.addEventListener('resize', chartResizeHandler);
+    }
+  };
+
+  /* ---------- Report export ---------- */
+  K.downloadReport = function () {
+    const stats = K.computeStats();
+    const date = new Date().toISOString().slice(0, 10);
+    const filename = 'spektr-otchet-' + date + '.json';
+    const payload = {
+      app: 'Спектр',
+      chapter: DATA.title,
+      chapterLabel: DATA.chapterLabel,
+      completedAt: K.state.finishedAt || new Date().toISOString(),
+      exportedAt: new Date().toISOString(),
+      threshold: { correct: K.CFG.passCorrect, total: K.CFG.perBlock, percent: Math.round(K.CFG.threshold * 100) },
+      summary: {
+        averageLastPercent: K.fmtPct(stats.avgLast),
+        blocksAtThreshold: stats.atThreshold,
+        blocksTotal: K.blocks.length,
+        growthPercentagePoints: Math.round(stats.growth * 100),
+        totalAttempts: stats.totalAttempts,
+        extraAttempts: stats.extraAttempts,
+        pearsonR: stats.r === null ? null : Number(stats.r.toFixed(4))
+      },
+      attempts: stats.attempts.map(function (item) {
+        return {
+          paragraph: item.paragraphNum,
+          block: item.blockNum,
+          stage: item.stage,
+          attempt: item.attempt,
+          correct: item.correct,
+          total: item.total,
+          percent: K.fmtPct(item.pct)
+        };
+      })
+    };
+
+    try {
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+      K.toast('Отчёт сохранён: ' + filename);
+    } catch (error) {
+      K.toast('Не удалось сохранить файл в этом окне');
+    }
+  };
+})();
+</script>
+  <script>(function () {
+  'use strict';
+  const K = window.SpektrApp;
+
+  let modalType = null;
+  let lastFocused = null;
+
+  function modalHTML(type) {
+    let eyebrow;
+    let title;
+    let body;
+    let confirmLabel;
+    let confirmAction;
+
+    if (type === 'reset') {
+      eyebrow = 'Сброс прогресса';
+      title = 'Начать главу заново?';
+      body = 'Весь прогресс, история попыток, карта результатов и график будут удалены. Это действие нельзя отменить.';
+      confirmLabel = 'Начать заново';
+      confirmAction = 'confirm-reset';
+    } else {
+      const info = K.getSurrenderInfo();
+      eyebrow = 'Переход дальше';
+      title = info.title;
+      body = info.body;
+      confirmLabel = info.confirmLabel;
+      confirmAction = 'confirm-surrender';
+    }
+
+    return '<div class="modal-backdrop" data-action="backdrop-close">' +
+      '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-body">' +
+        '<button class="modal-close" type="button" data-action="close-modal" aria-label="Закрыть окно">×</button>' +
+        '<p class="eyebrow">' + K.esc(eyebrow) + '</p>' +
+        '<h2 id="modal-title">' + K.esc(title) + '</h2>' +
+        '<p class="modal-body" id="modal-body">' + K.esc(body) + '</p>' +
+        '<div class="modal-actions">' +
+          '<button class="btn btn-secondary" type="button" data-action="close-modal" data-autofocus>' + (type === 'reset' ? 'Остаться' : 'Остаться и продолжить') + '</button>' +
+          '<button class="btn btn-danger" type="button" data-action="' + confirmAction + '">' + K.esc(confirmLabel) + '</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function openModal(type) {
+    modalType = type;
+    lastFocused = document.activeElement;
+    const root = document.getElementById('modal-root');
+    root.innerHTML = modalHTML(type);
+    document.body.classList.add('modal-open');
+    const autofocus = root.querySelector('[data-autofocus]');
+    if (autofocus) autofocus.focus();
+  }
+
+  function closeModal(restoreFocus) {
+    const root = document.getElementById('modal-root');
+    if (root) root.innerHTML = '';
+    document.body.classList.remove('modal-open');
+    modalType = null;
+    if (restoreFocus && lastFocused && document.contains(lastFocused)) {
+      lastFocused.focus({ preventScroll: true });
+    }
+    lastFocused = null;
+  }
+
+  document.addEventListener('click', function (event) {
+    const actionNode = event.target.closest('[data-action]');
+    if (!actionNode) return;
+    const action = actionNode.getAttribute('data-action');
+
+    if (action === 'backdrop-close') {
+      if (event.target === actionNode) closeModal(true);
+      return;
+    }
+
+    switch (action) {
+      case 'start':
+        K.startNewChapter();
+        break;
+      case 'to-quiz':
+        K.toQuizFromRead();
+        break;
+      case 'reread-done':
+        K.rereadDone();
+        break;
+      case 'retry-failed':
+        K.retryFailed();
+        break;
+      case 'advance':
+        K.advanceAfterParagraph();
+        break;
+      case 'start-final':
+        K.startFinalRound();
+        break;
+      case 'select-attempt':
+        K.selectAttempt(actionNode.getAttribute('data-attempt'));
+        break;
+      case 'download-report':
+        K.downloadReport();
+        break;
+      case 'ask-reset':
+        openModal('reset');
+        break;
+      case 'ask-surrender':
+        openModal('surrender');
+        break;
+      case 'close-modal':
+        closeModal(true);
+        break;
+      case 'confirm-reset':
+        closeModal(false);
+        K.resetAll();
+        break;
+      case 'confirm-surrender':
+        closeModal(false);
+        K.advanceAfterParagraph();
+        break;
+      default:
+        break;
+    }
+  });
+
+  document.addEventListener('change', function (event) {
+    const input = event.target.closest('input[type="radio"][data-q]');
+    if (input) K.handleRadioChange(input);
+  });
+
+  document.addEventListener('submit', function (event) {
+    if (event.target && event.target.id === 'quiz-form') {
+      event.preventDefault();
+      K.submitQuiz();
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (!modalType) return;
+    const dialog = document.querySelector('#modal-root .modal');
+    if (!dialog) return;
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeModal(true);
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      const focusable = Array.prototype.slice.call(dialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey) {
+        if (document.activeElement === first || !dialog.contains(document.activeElement)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  function init() {
+    K.loadState();
+    K.renderApp(false);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
