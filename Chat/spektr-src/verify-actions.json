@@ -1,0 +1,8 @@
+[
+  {"type": "click", "selector": "#reset-top"},
+  {"type": "click", "selector": "[data-action=\"confirm-reset\"]"},
+  {"type": "interact", "selector": "[data-action=\"start\"]", "result": ".view-heading h1", "equals": "Свет, который умеет распадаться на цвета"},
+  {"type": "interact", "selector": "[data-action=\"to-quiz\"]", "result": ".quiz-head h1", "equals": "Вопросы к параграфу «Свет, который умеет распадаться на цвета»"},
+  {"type": "interact", "selector": "fieldset.question[data-q=\"p1b1q1\"] .option", "result": "#answered-count", "equals": "1"},
+  {"type": "interact", "selector": "#submit-quiz", "result": "#quiz-error", "equals": "Ответьте на все вопросы: осталось 11. Первый пропуск — вопрос 2 абзаца 1."}
+]
