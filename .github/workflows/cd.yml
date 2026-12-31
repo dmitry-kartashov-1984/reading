@@ -66,10 +66,20 @@ jobs:
       - name: Install runtime dependencies
         run: pip install -r requirements.txt
       - name: Apply migrations to production database
-        if: ${{ secrets.DEPLOY_DATABASE_URL != '' }}
         env:
-          DATABASE_URL: ${{ secrets.DEPLOY_DATABASE_URL }}
-        run: alembic upgrade head
+          DEPLOY_DATABASE_URL: ${{ secrets.DEPLOY_DATABASE_URL }}
+        run: |
+          if [ -z "$DEPLOY_DATABASE_URL" ]; then
+            echo "DEPLOY_DATABASE_URL не задан — миграции в production не применяются"
+            exit 0
+          fi
+          DATABASE_URL="$DEPLOY_DATABASE_URL" alembic upgrade head
       - name: Trigger Render deploy hook
-        if: ${{ secrets.RENDER_DEPLOY_HOOK_URL != '' }}
-        run: curl -fsSL -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "RENDER_DEPLOY_HOOK_URL не задан — деплой пропущен"
+            exit 0
+          fi
+          curl -fsSL -X POST "$RENDER_DEPLOY_HOOK_URL"
