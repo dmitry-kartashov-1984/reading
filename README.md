@@ -1,11 +1,11 @@
 # Спектр — веб-приложение для чтения и контроля понимания
 
-[![CI](https://github.com/YOUR_GITHUB_USER/spektr-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_GITHUB_USER/spektr-platform/actions/workflows/ci.yml)
-[![CD](https://github.com/YOUR_GITHUB_USER/spektr-platform/actions/workflows/cd.yml/badge.svg)](https://github.com/YOUR_GITHUB_USER/spektr-platform/actions/workflows/cd.yml)
+[![CI](https://github.com/dmitry-kartashov-1984/reading/actions/workflows/ci.yml/badge.svg)](https://github.com/dmitry-kartashov-1984/reading/actions/workflows/ci.yml)
+[![CD](https://github.com/dmitry-kartashov-1984/reading/actions/workflows/cd.yml/badge.svg)](https://github.com/dmitry-kartashov-1984/reading/actions/workflows/cd.yml)
 
 Учебное веб-приложение на Python: пользователь читает главу из двух параграфов, проходит поэтапные тесты по абзацам, затем выходной тест из 12 вопросов с таймером 15 минут. Результаты, попытки, ответы и аналитика сохраняются на сервере. Есть панель администратора для управления пользователями, текстами, вопросами, захешированными ключами, журналом ответов, а также дашборд SLO, бизнес-метрик, кеша и очереди сообщений.
 
-> Замените `YOUR_GITHUB_USER` в ссылках бейджей после создания публичного репозитория.
+> Репозиторий проекта: https://github.com/dmitry-kartashov-1984/reading
 
 ## Быстрый запуск
 
@@ -171,4 +171,4 @@ pytest -q
 - **CI** (`.github/workflows/ci.yml`): на каждый `push` в `main` и `pull_request` — установка зависимостей, `ruff check app`, `alembic upgrade head` и `python -m app.seed` на чистом PostgreSQL 16, затем `pytest -q` на этом же PostgreSQL.
 - **CD** (`.github/workflows/cd.yml`): после успешного CI для `main` — сборка и публикация Docker-образа в GHCR (`ghcr.io/<owner>/<repo>:latest` и тег с SHA), публикация zip-архива исходников как release-артефакта. Джоб `deploy` применяет миграции к production-БД (`DEPLOY_DATABASE_URL`) и вызывает Render deploy hook (`RENDER_DEPLOY_HOOK_URL`), если эти секреты добавлены в GitHub Secrets окружения `production`. При отсутствии секретов шаги деплоя пропускаются, но образ и релизный артефакт публикуются.
 - **Секреты CI/CD:** `DEPLOY_DATABASE_URL`, `RENDER_DEPLOY_HOOK_URL` (опционально); `GITHUB_TOKEN` используется для GHCR. В коде и репозитории секретов нет.
-- **Публикация репозитория:** создайте публичный репозиторий на GitHub/GitLab, замените `YOUR_GITHUB_USER` в бейджах README и выполните `git remote add origin <url> && git push -u origin main`.
+- **Публикация репозитория:** проект опубликован в публичном репозитории https://github.com/dmitry-kartashov-1984/reading (ветка `main`); бейджи CI/CD указывают на этот репозиторий.
